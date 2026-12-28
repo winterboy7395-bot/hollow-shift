@@ -37,7 +37,47 @@
   .dmg-num.hurt { font-size:22px; color:var(--crimson); }
   .chamfer { clip-path:polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px); }
   .chamfer-sm { clip-path:polygon(7px 0%,100% 0%,100% calc(100% - 7px),calc(100% - 7px) 100%,0% 100%,0% 7px); }
-  #hud { position:absolute; inset:0; pointer-events:none; z-index:10; display:flex; flex-direction:column; justify-content:space-between; padding:12px 14px; }
+  body.on-title #hud { opacity:0; pointer-events:none; }
+  #hud { position:absolute; inset:0; pointer-events:none; z-index:10; display:flex; flex-direction:column; justify-content:space-between; padding:12px 14px; transition:opacity 0.3s ease; }
+  #start-screen { position:absolute; inset:0; z-index:28; display:none; flex-direction:column; justify-content:space-between; padding:24px 32px 26px; pointer-events:auto; background:linear-gradient(95deg,rgba(8,10,18,0.82) 0%,rgba(8,10,18,0.36) 44%,rgba(8,10,18,0.08) 72%,rgba(8,10,18,0.38) 100%),radial-gradient(circle at 68% 48%,rgba(0,240,255,0.08),transparent 52%); }
+  #start-screen.show { display:flex; }
+  #start-scanlines { position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg,rgba(255,255,255,0.025) 0px,rgba(255,255,255,0.025) 1px,transparent 1px,transparent 4px); opacity:0.7; }
+  .start-topbar { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; }
+  .start-brand-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(14,17,28,0.88); border:1.5px solid var(--cyan); padding:4px 12px; font-size:11px; font-weight:900; letter-spacing:1.4px; color:var(--cyan); transform:skewX(-12deg); }
+  .start-brand-pill span { transform:skewX(12deg); }
+  .start-ver { background:var(--yellow); color:#0b0d14; padding:1px 6px; font-size:10px; font-weight:900; }
+  .start-top-actions { display:flex; gap:8px; }
+  .start-chip-btn { background:rgba(14,17,28,0.86); border:1.5px solid rgba(255,255,255,0.22); color:var(--white); padding:6px 12px; font-size:11px; font-weight:800; cursor:pointer; transform:skewX(-10deg); transition:border-color 0.14s,background 0.14s,transform 0.12s; }
+  .start-chip-btn:hover { border-color:var(--yellow); background:rgba(255,225,25,0.16); transform:skewX(-10deg) translateY(-1px); }
+  .start-main { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
+  .start-hero-col { max-width:440px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+  .start-kicker { display:inline-block; background:var(--crimson); color:#fff; font-size:11px; font-weight:900; letter-spacing:1.8px; padding:3px 11px; transform:skewX(-12deg); box-shadow:3px 3px 0 #000; }
+  .start-wordmark { margin:0; font-size:clamp(42px,7.5vw,72px); font-weight:900; font-style:italic; line-height:0.9; letter-spacing:-2px; background:linear-gradient(98deg,#fff 0%,#00f0ff 54%,#ffe119 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 5px 0 rgba(0,0,0,0.85)); }
+  .start-sub { font-size:14px; font-weight:700; color:#d6deef; text-shadow:0 2px 6px #000; margin:0 0 4px; }
+  .mode-selector { display:flex; gap:8px; margin:2px 0 4px; }
+  .mode-btn { background:rgba(14,17,28,0.88); border:1.5px solid rgba(255,255,255,0.22); color:#c8d2ec; padding:7px 14px; font-size:12px; font-weight:800; cursor:pointer; transform:skewX(-10deg); transition:all 0.14s ease; }
+  .mode-btn.active { background:rgba(0,240,255,0.2); border-color:var(--cyan); color:#fff; box-shadow:0 0 14px rgba(0,240,255,0.35); }
+  .start-cta-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:2px; }
+  .btn-start-hero { display:inline-flex; align-items:center; gap:10px; background:var(--yellow); color:#0b0d14; border:2px solid #fff; padding:14px 36px; font-size:18px; font-weight:900; font-style:italic; letter-spacing:0.8px; cursor:pointer; transform:skewX(-10deg); box-shadow:5px 5px 0 var(--crimson),0 0 28px rgba(255,225,25,0.38); transition:transform 0.12s,box-shadow 0.12s,filter 0.12s; }
+  .btn-start-hero:hover { transform:skewX(-10deg) scale(1.04); filter:brightness(1.08); box-shadow:7px 7px 0 var(--cyan),0 0 36px rgba(0,240,255,0.45); }
+  .btn-start-hero:active { transform:skewX(-10deg) scale(0.97); }
+  .btn-start-sub { background:rgba(14,17,28,0.88); color:var(--white); border:1.5px solid rgba(255,255,255,0.35); padding:12px 18px; font-size:13px; font-weight:800; cursor:pointer; transform:skewX(-10deg); transition:border-color 0.14s,background 0.14s; }
+  .btn-start-sub:hover { border-color:var(--cyan); background:rgba(0,240,255,0.16); }
+  .record-card { background:rgba(12,15,24,0.88); border:1.5px solid rgba(255,255,255,0.2); border-left:4px solid var(--yellow); padding:12px 16px; min-width:248px; backdrop-filter:blur(4px); box-shadow:0 10px 30px rgba(0,0,0,0.55); }
+  .record-card-title { font-size:10px; font-weight:900; letter-spacing:1.6px; color:var(--yellow); margin-bottom:8px; }
+  .record-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px 14px; }
+  .rec-cell .rl { font-size:9px; color:var(--muted); font-weight:700; }
+  .rec-cell .rv { font-size:16px; font-weight:900; font-style:italic; color:var(--white); }
+  .rec-cell .rv.cy { color:var(--cyan); }
+  .rec-cell .rv.yl { color:var(--yellow); }
+  .agent-roster-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 18px; text-align:left; }
+  .roster-card { background:rgba(10,13,21,0.92); border:1.5px solid var(--border); padding:12px 10px; display:flex; flex-direction:column; gap:5px; }
+  .roster-card .r-head { display:flex; align-items:center; gap:7px; }
+  .roster-card .r-name { font-size:14px; font-weight:900; font-style:italic; }
+  .roster-card .r-role { font-size:9px; font-weight:800; letter-spacing:0.8px; }
+  .roster-card .r-desc { font-size:11px; color:#c2cce4; line-height:1.4; }
+  .setting-row { display:flex; justify-content:space-between; align-items:center; background:rgba(10,13,21,0.75); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; margin-bottom:8px; font-size:12px; }
+  .setting-toggle { background:rgba(0,240,255,0.18); border:1px solid var(--cyan); color:var(--cyan); padding:4px 12px; font-size:11px; font-weight:800; cursor:pointer; }
   .hud-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
   #squad-panel { display:flex; flex-direction:column; gap:6px; pointer-events:auto; }
   .agent-card { display:flex; align-items:center; gap:8px; background:var(--panel); border:1.5px solid var(--border); padding:5px 10px 5px 6px; min-width:196px; cursor:pointer; transition:transform 0.14s ease,border-color 0.14s ease,background 0.14s ease; position:relative; overflow:hidden; }
@@ -125,23 +165,15 @@
   .grade-letter { font-size:64px; font-weight:900; font-style:italic; line-height:0.95; color:var(--yellow); text-shadow:0 4px 0 #000,0 0 24px rgba(255,225,25,0.85); }
   .grade-title { font-size:14px; font-weight:900; letter-spacing:2px; color:var(--cyan); margin-bottom:4px; }
   .grade-sub { font-size:12px; color:#d6deef; margin-top:4px; }
-  .modal-backdrop { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(8,10,16,0.68); backdrop-filter:blur(4px); z-index:30; padding:16px; }
+  .modal-backdrop { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(8,10,16,0.68); backdrop-filter:blur(4px); z-index:35; padding:16px; }
   .modal-backdrop.show { display:flex; }
   .modal-card { background:rgba(15,19,30,0.95); border:2px solid var(--yellow); max-width:580px; width:100%; padding:24px 26px; box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 36px rgba(0,240,255,0.16); text-align:center; }
   .logo-kicker { display:inline-block; background:var(--yellow); color:#0b0d14; font-size:11px; font-weight:900; letter-spacing:1.5px; padding:2px 10px; transform:skewX(-12deg); margin-bottom:10px; }
-  .logo-title { font-size:clamp(32px,6vw,48px); font-weight:900; font-style:italic; line-height:0.98; letter-spacing:-1px; margin:0; background:linear-gradient(95deg,#fff 0%,#00f0ff 52%,#ffe119 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .logo-sub { font-size:13px; color:#b8c2dc; margin:8px 0 16px; }
-  .squad-preview { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
-  .sq-item { background:rgba(10,13,21,0.9); border:1.5px solid var(--border); padding:8px 6px; text-align:center; }
-  .sq-item strong { display:block; font-size:13px; font-style:italic; margin-top:3px; }
-  .sq-item span { font-size:10px; color:var(--muted); }
   .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--yellow); color:#0b0d14; border:none; padding:12px 34px; font-size:16px; font-weight:900; font-style:italic; letter-spacing:1px; cursor:pointer; transform:skewX(-10deg); transition:transform 0.12s,filter 0.12s; }
   .btn-primary:hover { transform:skewX(-10deg) scale(1.05); filter:brightness(1.08); }
   .btn-primary:active { transform:skewX(-10deg) scale(0.97); }
   .btn-secondary { display:inline-flex; align-items:center; justify-content:center; background:transparent; color:var(--white); border:1.5px solid var(--cyan); padding:10px 22px; font-size:13px; font-weight:800; cursor:pointer; transform:skewX(-10deg); margin-left:8px; }
   .btn-secondary:hover { background:rgba(0,240,255,0.16); }
-  .record-row { display:flex; justify-content:center; flex-wrap:wrap; gap:12px 16px; margin-top:14px; font-size:12px; color:#b8c2dc; }
-  .record-row b { color:var(--cyan); }
   .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 18px; }
   .stat-box { background:rgba(10,13,21,0.9); border:1px solid var(--border); padding:10px 6px; }
   .stat-box .lbl { font-size:10px; color:var(--muted); font-weight:700; }
@@ -163,17 +195,13 @@
   .ctrl-row { display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:4px; }
   .ctrl-row kbd { color:var(--yellow); font-weight:800; font-family:inherit; }
   #webgl-fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:var(--bg); color:var(--white); z-index:50; padding:24px; text-align:center; }
-  @media (max-width:720px) { .agent-card { min-width:142px; padding:4px 7px 4px 4px; } .agent-card:not(.active) { min-width:124px; } .hud-center { max-width:180px; } .wave-pill { padding:3px 9px; font-size:10px; } #decibel-wrap,#key-hints { display:none; } .squad-preview { grid-template-columns:repeat(3,1fr); gap:5px; } }
+  @media (max-width:720px) { #start-screen { padding:16px 16px 18px; background:linear-gradient(0deg,rgba(8,10,18,0.88) 0%,rgba(8,10,18,0.42) 55%,rgba(8,10,18,0.28) 100%); } .start-wordmark { font-size:40px; } .btn-start-hero { padding:12px 26px; font-size:15px; } .record-card { width:100%; min-width:0; } .record-grid { grid-template-columns:repeat(4,1fr); gap:6px; } .agent-roster-grid { grid-template-columns:1fr; } .agent-card { min-width:142px; padding:4px 7px 4px 4px; } .agent-card:not(.active) { min-width:124px; } .hud-center { max-width:180px; } .wave-pill { padding:3px 9px; font-size:10px; } #decibel-wrap,#key-hints { display:none; } }
 </style>
 </head>
-<body>
+<body class="on-title">
 <div id="game-wrap">
   <canvas id="three-canvas"></canvas>
-  <div id="fx-vignette"></div>
-  <div id="fx-flash"></div>
-  <div id="fx-speedlines"></div>
-  <div id="world-ui"></div>
-  <div id="status-banner"></div>
+  <div id="fx-vignette"></div><div id="fx-flash"></div><div id="fx-speedlines"></div><div id="world-ui"></div><div id="status-banner"></div>
   <div id="hud">
     <div class="hud-top">
       <div id="squad-panel"></div>
@@ -182,13 +210,8 @@
         <div id="boss-hud" class="chamfer-sm"><div class="boss-title"><span id="boss-name">HOLLOW CORE</span><span id="boss-hp-txt">100%</span></div><div class="boss-hp-track"><div class="boss-hp-fill" id="boss-hp-fill"></div></div><div class="boss-daze-track"><div class="boss-daze-fill" id="boss-daze-fill"></div></div></div>
       </div>
       <div class="hud-right">
-        <div class="hud-util-row">
-          <button class="util-btn chamfer-sm" id="btn-touch-toggle" title="터치 조작 토글">TOUCH</button>
-          <button class="util-btn chamfer-sm" id="btn-mute" title="음소거 (M)">SFX ON</button>
-          <button class="util-btn chamfer-sm" id="btn-help" title="조작 안내">?</button>
-          <button class="util-btn chamfer-sm" id="btn-pause" title="일시정지 (P)">PAUSE</button>
-        </div>
-        <div id="score-box" class="chamfer-sm"><div class="score-label">SCORE <span id="ver-badge">v1.1</span></div><div id="score-val">0</div></div>
+        <div class="hud-util-row"><button class="util-btn chamfer-sm" id="btn-touch-toggle" title="터치 조작 토글">TOUCH</button><button class="util-btn chamfer-sm" id="btn-mute" title="음소거 (M)">SFX ON</button><button class="util-btn chamfer-sm" id="btn-help" title="조작 안내">?</button><button class="util-btn chamfer-sm" id="btn-pause" title="일시정지 (P)">PAUSE</button></div>
+        <div id="score-box" class="chamfer-sm"><div class="score-label">SCORE <span id="ver-badge">v1.2</span></div><div id="score-val">0</div></div>
         <div id="combo-box"><div class="combo-row"><span id="style-rank" class="rank-D">D</span><div id="combo-count">0</div></div><div class="combo-sub">COMBO · STYLE</div></div>
       </div>
     </div>
@@ -200,21 +223,28 @@
   <div id="chain-overlay"><div class="chain-title">CHAIN ATTACK!</div><div class="chain-timer-track"><div id="chain-timer-fill"></div></div><div class="chain-cards" id="chain-cards"></div></div>
   <div id="wave-grade-overlay"><div class="grade-card chamfer"><div class="grade-title" id="grade-wave-title">WAVE 1 CLEAR</div><div class="grade-letter" id="grade-letter">S</div><div class="grade-sub" id="grade-sub">EXCELLENT PERFORMANCE</div></div></div>
   <div id="mobile-controls"><div id="joystick-zone"><div id="joystick-knob"></div></div><div class="touch-arc"><button class="t-btn" id="btn-t-atk">ATK</button><button class="t-btn" id="btn-t-dodge">DODGE</button><button class="t-btn" id="btn-t-ex">EX</button><button class="t-btn" id="btn-t-ult">ULT</button><button class="t-btn" id="btn-t-swap">SWAP</button></div></div>
-  <div class="modal-backdrop show" id="modal-title">
-    <div class="modal-card chamfer">
-      <div class="logo-kicker">URBAN ACTION PROTOTYPE v1.1</div>
-      <h1 class="logo-title">HOLLOW SHIFT</h1>
-      <div class="logo-sub">할로우 시프트 — 3인 태그 액션 RPG · 극한 회피 &amp; 그로기 체인 어택</div>
-      <div class="squad-preview">
-        <div class="sq-item chamfer-sm" style="border-color:#00f0ff"><svg width="34" height="34" viewBox="0 0 36 36"><polygon points="18,3 31,14 25,33 11,33 5,14" fill="#00f0ff" fill-opacity="0.22" stroke="#00f0ff" stroke-width="2"/><path d="M12 24 L25 9 M22 25 L14 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><strong style="color:#00f0ff">VEX (벡스)</strong><span>타격 · 쌍검 고속콤보</span></div>
-        <div class="sq-item chamfer-sm" style="border-color:#ffe119"><svg width="34" height="34" viewBox="0 0 36 36"><polygon points="18,3 32,12 32,26 18,34 4,26 4,12" fill="#ffe119" fill-opacity="0.22" stroke="#ffe119" stroke-width="2"/><rect x="10" y="9" width="16" height="9" fill="#ffe119"/><line x1="18" y1="18" x2="18" y2="29" stroke="#fff" stroke-width="3"/></svg><strong style="color:#ffe119">BRIG (브리그)</strong><span>격파 · 해머 그로기특화</span></div>
-        <div class="sq-item chamfer-sm" style="border-color:#ff2a6d"><svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="#ff2a6d" fill-opacity="0.22" stroke="#ff2a6d" stroke-width="2"/><circle cx="18" cy="18" r="5" fill="#fff"/><path d="M18 4 V11 M18 25 V32 M4 18 H11 M25 18 H32" stroke="#ff2a6d" stroke-width="2"/></svg><strong style="color:#ff2a6d">SORA (소라)</strong><span>지원 · 원거리 레일건</span></div>
+  <div id="start-screen" class="show">
+    <div id="start-scanlines"></div>
+    <div class="start-topbar">
+      <div class="start-brand-pill"><span>HOLLOW // SHIFT <span class="start-ver">v1.2</span></span></div>
+      <div class="start-top-actions"><button class="start-chip-btn" id="btn-open-agents">에이전트</button><button class="start-chip-btn" id="btn-open-settings">조작·설정</button></div>
+    </div>
+    <div class="start-main">
+      <div class="start-hero-col">
+        <div class="start-kicker">URBAN ACTION RPG</div>
+        <h1 class="start-wordmark">HOLLOW SHIFT</h1>
+        <p class="start-sub">할로우 시프트 — 3인 태그 액션 · 극한 회피 &amp; 그로기 체인 어택</p>
+        <div class="mode-selector" role="group" aria-label="게임 모드 선택"><button class="mode-btn active" id="mode-standard" data-mode="standard">4웨이브 표준</button><button class="mode-btn" id="mode-endless" data-mode="endless">엔드리스 모드</button></div>
+        <div class="start-cta-row"><button class="btn-start-hero" id="btn-start">▶ 작전 개시 (START)</button><button class="btn-start-sub" id="btn-start-agents">스쿼드 정보</button></div>
       </div>
-      <button class="btn-primary" id="btn-start">출격 / DEPLOY</button>
-      <div class="record-row"><span>최고 점수 <b id="best-score-txt">0</b></span><span>최고 등급 <b id="best-grade-txt">-</b></span><span>최고 웨이브 <b id="best-wave-txt">0</b></span><span>최고 콤보 <b id="best-combo-txt">0</b></span><span>최단 클리어 <b id="best-clear-txt">-</b></span></div>
+      <div class="record-card chamfer-sm">
+        <div class="record-card-title">BEST RECORDS · 기록 카드</div>
+        <div class="record-grid"><div class="rec-cell"><div class="rl">HIGH SCORE</div><div class="rv yl" id="best-score-txt">0</div></div><div class="rec-cell"><div class="rl">BEST GRADE</div><div class="rv cy" id="best-grade-txt">-</div></div><div class="rec-cell"><div class="rl">BEST COMBO</div><div class="rv" id="best-combo-txt">0</div></div><div class="rec-cell"><div class="rl">FASTEST CLEAR</div><div class="rv cy" id="best-clear-txt">-</div></div></div>
+      </div>
     </div>
   </div>
-  <div class="modal-backdrop" id="modal-help"><div class="modal-card chamfer"><div class="logo-kicker">COMBAT MANUAL</div><h2 style="margin:4px 0 6px;font-style:italic">조작 및 전투 시스템</h2><div class="ctrl-list"><div class="ctrl-row"><span>이동</span><kbd>WASD / 방향키</kbd></div><div class="ctrl-row"><span>기본 콤보</span><kbd>좌클릭 / J</kbd></div><div class="ctrl-row"><span>EX 특수스킬</span><kbd>우클릭 / F</kbd></div><div class="ctrl-row"><span>회피 / 극한회피</span><kbd>Space / Shift</kbd></div><div class="ctrl-row"><span>에이전트 교체</span><kbd>E / Q / Tab / 1-3</kbd></div><div class="ctrl-row"><span>궁극기 (3000dB)</span><kbd>R</kbd></div><div class="ctrl-row"><span>일시정지</span><kbd>P / Esc</kbd></div><div class="ctrl-row"><span>음소거</span><kbd>M</kbd></div></div><p style="font-size:12px;color:#b8c2dc;margin:0 0 16px;line-height:1.5">적이 공격하기 직전 <b>황금/적색 섬광(Glint)</b>이 번쩍일 때 회피하면 <b>극한 회피(슬로우 모션 + 속도선 + 스냅 반격)</b>가 발동합니다. 적의 노란 <b>Daze(그로기)</b> 게이지를 채우면 <b>체인 어택</b>이 열립니다!</p><button class="btn-primary" id="btn-help-close">닫기</button></div></div>
+  <div class="modal-backdrop" id="modal-agents"><div class="modal-card chamfer" style="max-width:680px"><div class="logo-kicker">SQUAD ROSTER</div><h2 style="margin:4px 0 6px;font-style:italic">3인 오리지널 에이전트 스쿼드</h2><div class="agent-roster-grid"><div class="roster-card chamfer-sm" style="border-color:#00f0ff"><div class="r-head"><svg width="30" height="30" viewBox="0 0 36 36"><polygon points="18,3 31,14 25,33 11,33 5,14" fill="#00f0ff" fill-opacity="0.22" stroke="#00f0ff" stroke-width="2"/><path d="M12 24 L25 9 M22 25 L14 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div><div class="r-name" style="color:#00f0ff">VEX (벡스)</div><div class="r-role" style="color:#00f0ff">STRIKER · 타격</div></div></div><div class="r-desc"><b>무기:</b> 쌍검 사이버 카타나<br><b>EX:</b> Phase Rend (관통 대시)<br><b>궁극기:</b> Zero-Cut Overdrive</div></div><div class="roster-card chamfer-sm" style="border-color:#ffe119"><div class="r-head"><svg width="30" height="30" viewBox="0 0 36 36"><polygon points="18,3 32,12 32,26 18,34 4,26 4,12" fill="#ffe119" fill-opacity="0.22" stroke="#ffe119" stroke-width="2"/><rect x="10" y="9" width="16" height="9" fill="#ffe119"/><line x1="18" y1="18" x2="18" y2="29" stroke="#fff" stroke-width="3"/></svg><div><div class="r-name" style="color:#ffe119">BRIG (브리그)</div><div class="r-role" style="color:#ffe119">STUN · 격파</div></div></div><div class="r-desc"><b>무기:</b> 유압 파일 해머<br><b>EX:</b> Seismic Drive (그로기 충격파)<br><b>궁극기:</b> Tectonic Breaker</div></div><div class="roster-card chamfer-sm" style="border-color:#ff2a6d"><div class="r-head"><svg width="30" height="30" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="#ff2a6d" fill-opacity="0.22" stroke="#ff2a6d" stroke-width="2"/><circle cx="18" cy="18" r="5" fill="#fff"/><path d="M18 4 V11 M18 25 V32 M4 18 H11 M25 18 H32" stroke="#ff2a6d" stroke-width="2"/></svg><div><div class="r-name" style="color:#ff2a6d">SORA (소라)</div><div class="r-role" style="color:#ff2a6d">SUPPORT · 지원</div></div></div><div class="r-desc"><b>무기:</b> 트윈 레일 드론 &amp; 펄스 라이플<br><b>EX:</b> Prism Barrage (5연사 + 회복)<br><b>궁극기:</b> Nova Convergence</div></div></div><button class="btn-primary" id="btn-agents-close">닫기</button></div></div>
+  <div class="modal-backdrop" id="modal-help"><div class="modal-card chamfer"><div class="logo-kicker">COMBAT MANUAL</div><h2 style="margin:4px 0 6px;font-style:italic">조작 및 전투 시스템</h2><div class="ctrl-list"><div class="ctrl-row"><span>이동</span><kbd>WASD / 방향키</kbd></div><div class="ctrl-row"><span>기본 콤보</span><kbd>좌클릭 / J</kbd></div><div class="ctrl-row"><span>EX 특수스킬</span><kbd>우클릭 / F</kbd></div><div class="ctrl-row"><span>회피 / 극한회피</span><kbd>Space / Shift</kbd></div><div class="ctrl-row"><span>에이전트 교체</span><kbd>E / Q / Tab / 1-3</kbd></div><div class="ctrl-row"><span>궁극기 (3000dB)</span><kbd>R</kbd></div><div class="ctrl-row"><span>일시정지</span><kbd>P / Esc</kbd></div><div class="ctrl-row"><span>음소거</span><kbd>M</kbd></div></div><p style="font-size:12px;color:#b8c2dc;margin:0 0 16px;line-height:1.5">적이 공격하기 직전 <b>황금/적색 섬광(Glint)</b>이 번쩍일 때 회피하면 <b>극한 회피(슬로우 모션 + 속도선 + 스냅 반격)</b>가 발동합니다. 적의 노란 <b>Daze(그로기)</b> 게이지를 채우면 <b>체인 어택</b>이 열립니다!</p><div class="setting-row"><span>효과음 (SFX)</span><button class="setting-toggle" id="btn-set-sfx">ON</button></div><div class="setting-row"><span>그래픽 품질 (그림자/해상도)</span><button class="setting-toggle" id="btn-set-gfx">고화질</button></div><button class="btn-primary" id="btn-help-close">닫기</button></div></div>
   <div class="modal-backdrop" id="modal-pause"><div class="modal-card chamfer"><div class="logo-kicker">PAUSED</div><h2 style="margin:4px 0 14px;font-style:italic">작전 일시정지</h2><button class="btn-primary" id="btn-resume">계속하기</button><button class="btn-secondary" id="btn-restart-pause">재시작</button></div></div>
   <div class="modal-backdrop" id="modal-end"><div class="modal-card chamfer"><div class="logo-kicker" id="end-kicker">MISSION COMPLETE</div><h2 style="margin:4px 0;font-style:italic;font-size:32px" id="end-title">STAGE CLEARED</h2><div class="stat-grid"><div class="stat-box chamfer-sm"><div class="lbl">SCORE</div><div class="val" id="end-score">0</div></div><div class="stat-box chamfer-sm"><div class="lbl">MAX COMBO</div><div class="val" id="end-combo">0</div></div><div class="stat-box chamfer-sm"><div class="lbl">GRADE</div><div class="val" id="end-grade">S</div></div></div><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap"><button class="btn-primary" id="btn-retry">다시 출격</button><button class="btn-secondary" id="btn-endless" style="display:none">무한 모드 계속</button></div></div></div>
   <div id="webgl-fallback"><div><h2 style="color:#ffe119">WebGL을 초기화할 수 없습니다</h2><p style="color:#b8c2dc">하드웨어 가속 또는 WebGL을 지원하는 최신 브라우저에서 실행해 주세요.</p></div></div>
@@ -230,7 +260,7 @@
     { id: 'sora', name: 'SORA', koName: '소라', role: 'SUPPORT', colorHex: 0xff2a6d, colorCss: '#ff2a6d', maxHp: 100, speed: 9.8, attackRange: 13.5, exCost: 45, exName: 'Prism Barrage', ultName: 'Nova Convergence', comboCount: 3, comboDmg: [22,24,38], comboDaze: [9,10,18], svg: '<svg width="24" height="24" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="#ff2a6d" fill-opacity="0.25" stroke="#ff2a6d" stroke-width="2.2"/><circle cx="18" cy="18" r="5" fill="#fff"/><path d="M18 4 V11 M18 25 V32 M4 18 H11 M25 18 H32" stroke="#ff2a6d" stroke-width="2.2"/></svg>' }
   ];
   const STORAGE_KEY = 'hollow_shift_records_v1';
-  function loadRecords() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (_) {} return { bestScore: 0, bestGrade: '-', bestWave: 0, bestCombo: 0, fastestClear: 0, muted: false }; }
+  function loadRecords() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (_) {} return { bestScore: 0, bestGrade: '-', bestWave: 0, bestCombo: 0, fastestClear: 0, muted: false, highGfx: true }; }
   function saveRecords(rec) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rec)); } catch (_) {} }
   const records = loadRecords();
   const AudioFX = {
@@ -253,8 +283,9 @@
     waveClear() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone('triangle', f, f * 1.02, 0.24, 0.11, i * 0.08)); }
   };
   const el = (id) => document.getElementById(id);
-  const canvas = el('three-canvas'), worldUI = el('world-ui'), fxVignette = el('fx-vignette'), fxFlash = el('fx-flash'), fxSpeedlines = el('fx-speedlines'), styleRankEl = el('style-rank'), statusBanner = el('status-banner'), squadPanel = el('squad-panel'), waveLabel = el('wave-label'), enemyCountLabel = el('enemy-count-label'), bossHud = el('boss-hud'), bossNameEl = el('boss-name'), bossHpTxt = el('boss-hp-txt'), bossHpFill = el('boss-hp-fill'), bossDazeFill = el('boss-daze-fill'), scoreVal = el('score-val'), comboBox = el('combo-box'), comboCount = el('combo-count'), decibelWrap = el('decibel-wrap'), decibelVal = el('decibel-val'), decibelFill = el('decibel-fill'), chainOverlay = el('chain-overlay'), chainCards = el('chain-cards'), chainTimerFill = el('chain-timer-fill'), waveGradeOverlay = el('wave-grade-overlay'), gradeWaveTitle = el('grade-wave-title'), gradeLetter = el('grade-letter'), gradeSub = el('grade-sub'), modalTitle = el('modal-title'), modalHelp = el('modal-help'), modalPause = el('modal-pause'), modalEnd = el('modal-end'), btnMute = el('btn-mute'), btnTouchToggle = el('btn-touch-toggle');
-  function updateBestUI() { el('best-score-txt').textContent = records.bestScore.toLocaleString(); el('best-grade-txt').textContent = records.bestGrade; el('best-wave-txt').textContent = records.bestWave; el('best-combo-txt').textContent = records.bestCombo || 0; el('best-clear-txt').textContent = records.fastestClear ? records.fastestClear.toFixed(1) + 's' : '-'; btnMute.textContent = AudioFX.muted ? 'SFX OFF' : 'SFX ON'; }
+  const canvas = el('three-canvas'), worldUI = el('world-ui'), fxVignette = el('fx-vignette'), fxFlash = el('fx-flash'), fxSpeedlines = el('fx-speedlines'), styleRankEl = el('style-rank'), statusBanner = el('status-banner'), squadPanel = el('squad-panel'), waveLabel = el('wave-label'), enemyCountLabel = el('enemy-count-label'), bossHud = el('boss-hud'), bossNameEl = el('boss-name'), bossHpTxt = el('boss-hp-txt'), bossHpFill = el('boss-hp-fill'), bossDazeFill = el('boss-daze-fill'), scoreVal = el('score-val'), comboBox = el('combo-box'), comboCount = el('combo-count'), decibelWrap = el('decibel-wrap'), decibelVal = el('decibel-val'), decibelFill = el('decibel-fill'), chainOverlay = el('chain-overlay'), chainCards = el('chain-cards'), chainTimerFill = el('chain-timer-fill'), waveGradeOverlay = el('wave-grade-overlay'), gradeWaveTitle = el('grade-wave-title'), gradeLetter = el('grade-letter'), gradeSub = el('grade-sub'), startScreen = el('start-screen'), modalAgents = el('modal-agents'), btnSetSfx = el('btn-set-sfx'), btnSetGfx = el('btn-set-gfx'), modalHelp = el('modal-help'), modalPause = el('modal-pause'), modalEnd = el('modal-end'), btnMute = el('btn-mute'), btnTouchToggle = el('btn-touch-toggle');
+  let selectedMode = 'standard';
+  function updateBestUI() { el('best-score-txt').textContent = records.bestScore.toLocaleString(); el('best-grade-txt').textContent = records.bestGrade; el('best-combo-txt').textContent = records.bestCombo || 0; el('best-clear-txt').textContent = records.fastestClear ? records.fastestClear.toFixed(1) + 's' : '-'; btnMute.textContent = AudioFX.muted ? 'SFX OFF' : 'SFX ON'; if (btnSetSfx) btnSetSfx.textContent = AudioFX.muted ? 'OFF' : 'ON'; if (btnSetGfx) btnSetGfx.textContent = records.highGfx === false ? '절전' : '고화질'; }
   updateBestUI();
   if (typeof THREE === 'undefined') { el('webgl-fallback').style.display = 'flex'; return; }
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (err) { el('webgl-fallback').style.display = 'flex'; return; }
@@ -265,6 +296,8 @@
   window.addEventListener('resize', resizeRenderer); resizeRenderer();
   scene.add(new THREE.HemisphereLight(0x88b8ff, 0x161426, 0.95));
   const dirLight = new THREE.DirectionalLight(0xeef6ff, 1.35); dirLight.position.set(16, 28, 14); dirLight.castShadow = true; dirLight.shadow.mapSize.set(1024, 1024); dirLight.shadow.camera.near = 5; dirLight.shadow.camera.far = 75; const sc = 22; dirLight.shadow.camera.left = -sc; dirLight.shadow.camera.right = sc; dirLight.shadow.camera.top = sc; dirLight.shadow.camera.bottom = -sc; dirLight.shadow.bias = -0.0008; scene.add(dirLight);
+  function applyGraphicsQuality() { const hi = records.highGfx !== false; renderer.setPixelRatio(hi ? Math.min(window.devicePixelRatio || 1, 2) : 1); renderer.shadowMap.enabled = hi; dirLight.castShadow = hi; if (btnSetGfx) btnSetGfx.textContent = hi ? '고화질' : '절전'; }
+  applyGraphicsQuality();
   const agentLight = new THREE.PointLight(0x00f0ff, 1.5, 16); agentLight.position.set(0, 3.2, 0); scene.add(agentLight);
   const rimCyan = new THREE.PointLight(0x00f0ff, 1.2, 42); rimCyan.position.set(-20, 8, -14); scene.add(rimCyan);
   const rimCrimson = new THREE.PointLight(0xff2a6d, 1.1, 42); rimCrimson.position.set(20, 8, -14); scene.add(rimCrimson);
@@ -341,10 +374,20 @@
     mode: 'title', endless: false, wave: 1, score: 0, combo: 0, maxCombo: 0, comboTimer: 0, decibel: 0, waveDamageTaken: 0, waveTimer: 0, hitstop: 0, slowMoTimer: 0, timeScale: 1, shake: 0, camZoom: 0, activeIdx: 0, agents: [],
     player: { pos: new THREE.Vector3(0, 0, 5), vel: new THREE.Vector3(), yaw: Math.PI, mesh: null, atkCooldown: 0, atkAnim: 0, comboStep: 0, comboReset: 0, dodgeTimer: 0, dodgeCooldown: 0, invuln: 0, dodgeCounterReady: 0, dodgeDir: new THREE.Vector3(0, 0, -1), swapCooldown: 0 },
     enemies: [], projectiles: [], slashes: [], particles: [], worldBars: [], floatingNums: [], chain: { active: false, timer: 0, maxTimer: 3.4, target: null, options: [] },
-    waveTransition: 0, runTimer: 0, styleScore: 0, inputBuffer: null, afterimages: []
+    waveTransition: 0, runTimer: 0, styleScore: 0, inputBuffer: null, afterimages: [], introFlyTimer: 0
   };
   const agentMeshes = AGENT_DEFS.map(buildAgentMesh);
-  function initAgents() { state.agents = AGENT_DEFS.map((d) => ({ def: d, hp: d.maxHp, energy: 40, alive: true })); state.activeIdx = 0; if (state.player.mesh) scene.remove(state.player.mesh); state.player.mesh = agentMeshes[0]; state.player.mesh.position.copy(state.player.pos); scene.add(state.player.mesh); agentLight.color.setHex(AGENT_DEFS[0].colorHex); renderSquadHUD(); }
+  const ashCount = 90, ashGeo = new THREE.BufferGeometry(), ashPos = new Float32Array(ashCount * 3);
+  for (let i = 0; i < ashCount; i++) { ashPos[i * 3] = (Math.random() - 0.5) * 42; ashPos[i * 3 + 1] = Math.random() * 14; ashPos[i * 3 + 2] = (Math.random() - 0.5) * 42; }
+  ashGeo.setAttribute('position', new THREE.BufferAttribute(ashPos, 3));
+  scene.add(new THREE.Points(ashGeo, new THREE.PointsMaterial({ color: 0x00f0ff, size: 0.2, transparent: true, opacity: 0.65 })));
+  function setupTitleShowcase() {
+    document.body.classList.add('on-title'); startScreen.classList.add('show'); agentMeshes.forEach((m) => scene.remove(m));
+    const slots = [{ x: 1.6, z: 1.6, yaw: 0.35 }, { x: -1.4, z: -0.6, yaw: 0.48 }, { x: 4.5, z: -0.9, yaw: 0.12 }];
+    agentMeshes.forEach((m, i) => { m.position.set(slots[i].x, 0, slots[i].z); m.rotation.set(0, slots[i].yaw, 0); scene.add(m); });
+    agentLight.color.setHex(0x00f0ff); agentLight.position.set(1.6, 3.6, 2.2);
+  }
+  function initAgents() { state.agents = AGENT_DEFS.map((d) => ({ def: d, hp: d.maxHp, energy: 40, alive: true })); state.activeIdx = 0; agentMeshes.forEach((m) => scene.remove(m)); if (state.player.mesh) scene.remove(state.player.mesh); state.player.mesh = agentMeshes[0]; state.player.mesh.position.copy(state.player.pos); scene.add(state.player.mesh); agentLight.color.setHex(AGENT_DEFS[0].colorHex); renderSquadHUD(); }
   function spawnSlashArc(pos, yaw, colorHex, radius = 3.2, spread = Math.PI * 0.72, y = 1.25) {
     const m = new THREE.Mesh(new THREE.RingGeometry(radius * 0.42, radius, 18, 1, -spread * 0.5, spread), new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }));
     m.rotation.x = -Math.PI / 2; m.rotation.z = -yaw + Math.PI * 0.5; m.position.set(pos.x, y, pos.z); scene.add(m); state.slashes.push({ mesh: m, life: 0.17, maxLife: 0.17, expand: 1.38 });
@@ -428,25 +471,13 @@
     const target = findNearestEnemy(16); if (target) { const toT = target.pos.clone().sub(state.player.pos); state.player.yaw = Math.atan2(toT.x, toT.z); }
     const fwd = new THREE.Vector3(Math.sin(state.player.yaw), 0, Math.cos(state.player.yaw)), isCounter = state.player.dodgeCounterReady > 0, step = state.player.comboStep % def.comboCount;
     const dmgBase = def.comboDmg[step] * (isCounter ? 1.75 : 1), dazeBase = def.comboDaze[step] * (isCounter ? 1.85 : 1);
-    if (isCounter) {
-      state.player.dodgeCounterReady = 0;
-      if (target && def.id !== 'sora' && target.pos.distanceTo(state.player.pos) > 2.4 && target.pos.distanceTo(state.player.pos) < 10.5) { spawnAfterimage(state.player.pos, state.player.yaw, def.colorHex); state.player.pos.copy(target.pos).addScaledVector(fwd, -2.1); clampToArena(state.player.pos); }
-      addStyle(22); showBanner('DODGE COUNTER!', 'cyan', 700); state.hitstop = 0.06; screenFlash(def.colorCss, 0.32, 130);
-    }
-    if (def.id === 'sora') {
-      const shots = step === 2 ? 3 : 1; for (let i = 0; i < shots; i++) spawnProjectile(state.player.pos, fwd.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), shots === 1 ? 0 : (i - 1) * 0.14), true, def.colorHex, dmgBase * (shots === 3 ? 0.65 : 1), dazeBase * 0.65, 27);
-      AudioFX.gun(); state.player.atkCooldown = 0.26; ag.energy = Math.min(100, ag.energy + 7); gainDecibel(45);
-    } else {
-      state.player.vel.addScaledVector(fwd, (def.id === 'vex' ? 2.4 : 1.7) * 3.8); spawnSlashArc(state.player.pos.clone().addScaledVector(fwd, 0.8), state.player.yaw, isCounter ? 0xffe119 : def.colorHex, def.id === 'brig' ? 4.3 : 3.9, step === def.comboCount - 1 ? Math.PI * 1.15 : Math.PI * 0.78); AudioFX.slash(def.id === 'brig' || step === def.comboCount - 1);
-      let hitAny = false; for (const e of [...state.enemies]) { const diff = e.pos.clone().sub(state.player.pos), dist = diff.length(); if (dist <= def.attackRange + (e.type === 'boss' ? 1.5 : 0.4)) { diff.normalize(); if (diff.dot(fwd) > -0.25 || step === def.comboCount - 1 || dist < 2.1) { damageEnemy(e, dmgBase, dazeBase, isCounter || step === def.comboCount - 1, def.colorHex, def.id === 'brig' ? 2.4 : 1.2); hitAny = true; } } }
-      if (hitAny) { ag.energy = Math.min(100, ag.energy + (def.id === 'brig' ? 9 : 8)); gainDecibel(step === def.comboCount - 1 ? 110 : 55); state.hitstop = Math.max(state.hitstop, def.id === 'brig' ? 0.048 : 0.032); state.shake = Math.max(state.shake, def.id === 'brig' ? 0.36 : 0.2); }
-      state.player.atkCooldown = def.id === 'brig' ? 0.38 : 0.23;
-    }
+    if (isCounter) { state.player.dodgeCounterReady = 0; if (target && def.id !== 'sora' && target.pos.distanceTo(state.player.pos) > 2.4 && target.pos.distanceTo(state.player.pos) < 10.5) { spawnAfterimage(state.player.pos, state.player.yaw, def.colorHex); state.player.pos.copy(target.pos).addScaledVector(fwd, -2.1); clampToArena(state.player.pos); } addStyle(22); showBanner('DODGE COUNTER!', 'cyan', 700); state.hitstop = 0.06; screenFlash(def.colorCss, 0.32, 130); }
+    if (def.id === 'sora') { const shots = step === 2 ? 3 : 1; for (let i = 0; i < shots; i++) spawnProjectile(state.player.pos, fwd.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), shots === 1 ? 0 : (i - 1) * 0.14), true, def.colorHex, dmgBase * (shots === 3 ? 0.65 : 1), dazeBase * 0.65, 27); AudioFX.gun(); state.player.atkCooldown = 0.26; ag.energy = Math.min(100, ag.energy + 7); gainDecibel(45); }
+    else { state.player.vel.addScaledVector(fwd, (def.id === 'vex' ? 2.4 : 1.7) * 3.8); spawnSlashArc(state.player.pos.clone().addScaledVector(fwd, 0.8), state.player.yaw, isCounter ? 0xffe119 : def.colorHex, def.id === 'brig' ? 4.3 : 3.9, step === def.comboCount - 1 ? Math.PI * 1.15 : Math.PI * 0.78); AudioFX.slash(def.id === 'brig' || step === def.comboCount - 1); let hitAny = false; for (const e of [...state.enemies]) { const diff = e.pos.clone().sub(state.player.pos), dist = diff.length(); if (dist <= def.attackRange + (e.type === 'boss' ? 1.5 : 0.4)) { diff.normalize(); if (diff.dot(fwd) > -0.25 || step === def.comboCount - 1 || dist < 2.1) { damageEnemy(e, dmgBase, dazeBase, isCounter || step === def.comboCount - 1, def.colorHex, def.id === 'brig' ? 2.4 : 1.2); hitAny = true; } } } if (hitAny) { ag.energy = Math.min(100, ag.energy + (def.id === 'brig' ? 9 : 8)); gainDecibel(step === def.comboCount - 1 ? 110 : 55); state.hitstop = Math.max(state.hitstop, def.id === 'brig' ? 0.048 : 0.032); state.shake = Math.max(state.shake, def.id === 'brig' ? 0.36 : 0.2); } state.player.atkCooldown = def.id === 'brig' ? 0.38 : 0.23; }
     state.player.atkAnim = 0.22; state.player.comboStep = (state.player.comboStep + 1) % def.comboCount; state.player.comboReset = 1.15;
   }
   function doSpecial() {
-    if (state.mode !== 'playing' || state.chain.active) return;
-    const ag = state.agents[state.activeIdx]; if (!ag || !ag.alive) return; const def = ag.def;
+    if (state.mode !== 'playing' || state.chain.active) return; const ag = state.agents[state.activeIdx]; if (!ag || !ag.alive) return; const def = ag.def;
     if (ag.energy < def.exCost) { showBanner('에너지 부족', 'crimson', 550); return; }
     ag.energy -= def.exCost; state.player.invuln = Math.max(state.player.invuln, 0.55); AudioFX.special(); screenFlash(def.colorCss, 0.26, 150); state.shake = Math.max(state.shake, 0.55); showBanner(`EX: ${def.exName.toUpperCase()}`, def.id === 'brig' ? '' : (def.id === 'sora' ? 'crimson' : 'cyan'), 750);
     const target = findNearestEnemy(18); if (target) { const toT = target.pos.clone().sub(state.player.pos); state.player.yaw = Math.atan2(toT.x, toT.z); }
@@ -457,8 +488,7 @@
     gainDecibel(210);
   }
   function doUltimate() {
-    if (state.mode !== 'playing' || state.chain.active) return;
-    if (state.decibel < MAX_DECIBEL) { showBanner(`DECIBEL ${Math.floor(state.decibel)} / ${MAX_DECIBEL}`, '', 600); return; }
+    if (state.mode !== 'playing' || state.chain.active) return; if (state.decibel < MAX_DECIBEL) { showBanner(`DECIBEL ${Math.floor(state.decibel)} / ${MAX_DECIBEL}`, '', 600); return; }
     const ag = state.agents[state.activeIdx]; if (!ag || !ag.alive) return; const def = ag.def;
     state.decibel = 0; state.player.invuln = 1.3; state.camZoom = 0.22; state.hitstop = 0.1; state.shake = 0.95; fxVignette.className = 'ult'; setTimeout(() => { if (state.slowMoTimer <= 0) fxVignette.className = ''; }, 550);
     screenFlash(def.colorCss, 0.5, 220); AudioFX.ult(); addStyle(45); fxSpeedlines.className = 'ult'; setTimeout(() => { if (state.slowMoTimer <= 0) fxSpeedlines.className = ''; }, 580);
@@ -468,8 +498,7 @@
     state.agents.forEach((a) => { if (a.alive) a.hp = Math.min(a.def.maxHp, a.hp + 15); });
   }
   function doDodge() {
-    if (state.mode !== 'playing' || state.chain.active) return;
-    if (state.player.dodgeCooldown > 0) { state.inputBuffer = { type: 'dodge', ttl: 0.2 }; return; }
+    if (state.mode !== 'playing' || state.chain.active) return; if (state.player.dodgeCooldown > 0) { state.inputBuffer = { type: 'dodge', ttl: 0.2 }; return; }
     const mv = getMoveInput(); if (mv.lengthSq() > 0.01) state.player.dodgeDir.set(mv.x, 0, mv.y).normalize(); else state.player.dodgeDir.set(Math.sin(state.player.yaw), 0, Math.cos(state.player.yaw)).normalize();
     state.player.dodgeTimer = 0.24; state.player.dodgeCooldown = 0.52; state.player.invuln = Math.max(state.player.invuln, 0.36);
     const threat = state.enemies.find((e) => e.windupTimer > 0 && e.pos.distanceTo(state.player.pos) <= 8.5) || state.projectiles.find((p) => !p.isPlayer && p.pos.distanceTo(state.player.pos) <= 4.2);
@@ -507,7 +536,7 @@
   window.addEventListener('keydown', (e) => {
     if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code)) e.preventDefault(); AudioFX.unlock(); keys.add(e.code);
     if (e.code === 'KeyM') { toggleMute(); return; }
-    if (e.code === 'KeyP' || e.code === 'Escape') { if (modalHelp.classList.contains('show')) { modalHelp.classList.remove('show'); return; } togglePause(); return; }
+    if (e.code === 'KeyP' || e.code === 'Escape') { if (modalAgents.classList.contains('show')) { modalAgents.classList.remove('show'); return; } if (modalHelp.classList.contains('show')) { modalHelp.classList.remove('show'); return; } togglePause(); return; }
     if (state.mode !== 'playing') return;
     if (state.chain.active) { if (e.code === 'KeyE' || e.code === 'Digit1') triggerChainSelect(0); if (e.code === 'KeyQ' || e.code === 'Digit2') triggerChainSelect(1); return; }
     if (e.code === 'KeyJ') doAttack(); if (e.code === 'KeyF') doSpecial(); if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') doDodge(); if (e.code === 'KeyR') doUltimate();
@@ -525,8 +554,14 @@
   window.addEventListener('touchend', (e) => { for (const t of e.changedTouches) if (t.identifier === touchJoy.id) { touchJoy.active = false; touchJoy.dx = 0; touchJoy.dy = 0; joyKnob.style.transform = 'translate(0,0)'; } });
   function bindTouchBtn(id, fn) { const b = el(id); b.addEventListener('touchstart', (e) => { e.preventDefault(); AudioFX.unlock(); fn(); }, { passive: false }); b.addEventListener('click', (e) => { e.stopPropagation(); AudioFX.unlock(); fn(); }); }
   bindTouchBtn('btn-t-atk', doAttack); bindTouchBtn('btn-t-dodge', doDodge); bindTouchBtn('btn-t-ex', doSpecial); bindTouchBtn('btn-t-ult', doUltimate); bindTouchBtn('btn-t-swap', () => { for (let i = 1; i <= 3; i++) { const idx = (state.activeIdx + i) % 3; if (state.agents[idx].alive) { switchAgent(idx, false); break; } } });
-  function toggleMute() { AudioFX.muted = !AudioFX.muted; records.muted = AudioFX.muted; saveRecords(records); btnMute.textContent = AudioFX.muted ? 'SFX OFF' : 'SFX ON'; }
+  function toggleMute() { AudioFX.muted = !AudioFX.muted; records.muted = AudioFX.muted; saveRecords(records); btnMute.textContent = AudioFX.muted ? 'SFX OFF' : 'SFX ON'; if (btnSetSfx) btnSetSfx.textContent = AudioFX.muted ? 'OFF' : 'ON'; }
   function togglePause() { if (state.mode === 'playing') { state.mode = 'paused'; modalPause.classList.add('show'); } else if (state.mode === 'paused') { state.mode = 'playing'; modalPause.classList.remove('show'); } }
+  document.querySelectorAll('.mode-btn').forEach((btn) => { btn.addEventListener('click', () => { AudioFX.unlock(); AudioFX.uiClick(); document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); selectedMode = btn.dataset.mode || 'standard'; }); });
+  const openAgentsModal = () => { AudioFX.unlock(); AudioFX.uiClick(); modalAgents.classList.add('show'); };
+  el('btn-open-agents').addEventListener('click', openAgentsModal); el('btn-start-agents').addEventListener('click', openAgentsModal); el('btn-agents-close').addEventListener('click', () => { AudioFX.uiClick(); modalAgents.classList.remove('show'); });
+  el('btn-open-settings').addEventListener('click', () => { AudioFX.unlock(); AudioFX.uiClick(); modalHelp.classList.add('show'); });
+  btnSetSfx.addEventListener('click', () => { AudioFX.unlock(); toggleMute(); updateBestUI(); });
+  btnSetGfx.addEventListener('click', () => { AudioFX.unlock(); AudioFX.uiClick(); records.highGfx = records.highGfx === false ? true : false; saveRecords(records); applyGraphicsQuality(); });
   btnMute.addEventListener('click', () => { AudioFX.unlock(); toggleMute(); });
   btnTouchToggle.addEventListener('click', () => { AudioFX.unlock(); document.body.classList.toggle('touch-mode'); AudioFX.uiClick(); });
   el('btn-help').addEventListener('click', () => { AudioFX.unlock(); modalHelp.classList.add('show'); if (state.mode === 'playing') state.mode = 'paused'; });
@@ -534,24 +569,22 @@
   el('btn-pause').addEventListener('click', () => { AudioFX.unlock(); togglePause(); });
   el('btn-resume').addEventListener('click', () => { AudioFX.unlock(); togglePause(); });
   el('btn-restart-pause').addEventListener('click', () => { AudioFX.unlock(); startGame(false); });
-  el('btn-start').addEventListener('click', () => { AudioFX.unlock(); AudioFX.uiClick(); startGame(false); });
+  el('btn-start').addEventListener('click', () => { AudioFX.unlock(); AudioFX.uiClick(); startGame(selectedMode === 'endless'); });
   el('btn-retry').addEventListener('click', () => { AudioFX.unlock(); AudioFX.uiClick(); startGame(false); });
   el('btn-endless').addEventListener('click', () => { AudioFX.unlock(); state.endless = true; modalEnd.classList.remove('show'); state.mode = 'playing'; spawnWave(state.wave + 1); });
   decibelWrap.addEventListener('click', () => { AudioFX.unlock(); doUltimate(); });
   function startGame(endless = false) {
-    modalTitle.classList.remove('show'); modalPause.classList.remove('show'); modalEnd.classList.remove('show'); modalHelp.classList.remove('show'); closeChainAttack(); clearEnemiesAndFx();
+    document.body.classList.remove('on-title'); startScreen.classList.remove('show'); modalAgents.classList.remove('show'); modalPause.classList.remove('show'); modalEnd.classList.remove('show'); modalHelp.classList.remove('show'); closeChainAttack(); clearEnemiesAndFx();
     state.endless = endless; state.mode = 'playing'; state.score = 0; state.combo = 0; state.maxCombo = 0; state.decibel = 900; state.slowMoTimer = 0; state.timeScale = 1; state.hitstop = 0;
-    state.waveTransition = 0; state.runTimer = 0; state.styleScore = 0; state.inputBuffer = null; fxSpeedlines.className = '';
+    state.waveTransition = 0; state.introFlyTimer = 0.85; state.runTimer = 0; state.styleScore = 0; state.inputBuffer = null; fxSpeedlines.className = '';
     state.player.pos.set(0, 0, 5.5); state.player.vel.set(0, 0, 0); state.player.yaw = Math.PI; state.player.invuln = 0; state.player.dodgeTimer = 0; state.player.dodgeCounterReady = 0; fxVignette.className = '';
     initAgents(); spawnWave(1); updateHUD();
   }
   function calcGrade(dmgTaken, timeSec) { return (dmgTaken <= 35 && timeSec <= 38) ? 'S' : ((dmgTaken <= 95 && timeSec <= 65) ? 'A' : 'B'); }
   function triggerEnd(victory) {
     state.mode = victory ? 'victory' : 'gameover'; closeChainAttack(); const overallGrade = victory ? (state.maxCombo >= 20 ? 'S' : 'A') : 'B';
-    if (state.score > records.bestScore) records.bestScore = Math.floor(state.score);
-    if (state.wave > records.bestWave) records.bestWave = state.wave;
-    if (state.maxCombo > (records.bestCombo || 0)) records.bestCombo = state.maxCombo;
-    if (victory && (!records.fastestClear || state.runTimer < records.fastestClear)) records.fastestClear = state.runTimer;
+    if (state.score > records.bestScore) records.bestScore = Math.floor(state.score); if (state.wave > records.bestWave) records.bestWave = state.wave;
+    if (state.maxCombo > (records.bestCombo || 0)) records.bestCombo = state.maxCombo; if (victory && (!records.fastestClear || state.runTimer < records.fastestClear)) records.fastestClear = state.runTimer;
     if (records.bestGrade === '-' || overallGrade < records.bestGrade || (overallGrade === 'S' && records.bestGrade !== 'S')) records.bestGrade = overallGrade;
     saveRecords(records); updateBestUI();
     el('end-kicker').textContent = victory ? 'MISSION COMPLETE' : 'SQUAD WIPED'; el('end-title').textContent = victory ? 'STAGE CLEARED!' : 'SIGNAL LOST'; el('end-score').textContent = Math.floor(state.score).toLocaleString(); el('end-combo').textContent = state.maxCombo; el('end-grade').textContent = overallGrade; el('btn-endless').style.display = victory ? 'inline-flex' : 'none'; modalEnd.classList.add('show'); if (victory) AudioFX.waveClear();
@@ -570,7 +603,12 @@
     beaconLights.forEach((b) => { b.mesh.rotation.y += rawDt * 2.4; b.mesh.scale.setScalar(0.85 + Math.sin(elapsed * 4.5 + b.phase) * 0.25); });
     holoSigns.forEach((s) => { s.mesh.position.y = s.baseY + Math.sin(elapsed * 1.4 + s.phase) * 0.35; });
     barrierPanels.forEach((p, i) => { p.material.opacity = 0.1 + Math.sin(elapsed * 2.2 + i) * 0.04; });
-    if (state.mode === 'title') { const ang = elapsed * 0.22; camera.position.set(Math.sin(ang) * 20, 12.5, Math.cos(ang) * 20); camera.lookAt(0, 1.5, 0); return; }
+    const ap = ashGeo.attributes.position.array; for (let i = 0; i < ashCount; i++) { ap[i * 3 + 1] += rawDt * (0.45 + (i % 5) * 0.12); if (ap[i * 3 + 1] > 14) ap[i * 3 + 1] = 0.2; } ashGeo.attributes.position.needsUpdate = true;
+    if (state.mode === 'title') {
+      const ang = 0.35 + Math.sin(elapsed * 0.26) * 0.42; camera.position.set(1.2 + Math.sin(ang) * 10.8, 3.6 + Math.sin(elapsed * 0.35) * 0.45, Math.cos(ang) * 10.8); camera.lookAt(0.2, 1.55, 0.2);
+      agentMeshes.forEach((m, idx) => { m.position.y = Math.sin(elapsed * 2.2 + idx * 1.4) * 0.04; const wp = m.userData.weaponPivot; if (wp) wp.rotation.y = Math.sin(elapsed * 1.5 + idx) * 0.09; const dr = m.userData.drones; if (dr) { dr[0].position.y = 2.0 + Math.sin(elapsed * 3.4) * 0.18; dr[1].position.y = 2.0 + Math.cos(elapsed * 3.4) * 0.18; } });
+      return;
+    }
     if (state.mode !== 'playing') return;
     if (state.chain.active) { state.chain.timer -= rawDt; chainTimerFill.style.width = `${Math.max(0, (state.chain.timer / state.chain.maxTimer) * 100)}%`; if (state.chain.timer <= 0) closeChainAttack(); }
     if (state.slowMoTimer > 0) { state.slowMoTimer -= rawDt; if (!state.chain.active) state.timeScale = 0.26; if (state.slowMoTimer <= 0) { if (!state.chain.active) state.timeScale = 1; fxVignette.className = ''; fxSpeedlines.className = ''; } }
@@ -584,7 +622,7 @@
     if (p.dodgeTimer > 0) { p.dodgeTimer -= rawDt; if (Math.random() < 0.45) spawnAfterimage(p.pos, p.yaw, ag ? ag.def.colorHex : 0x00f0ff); p.pos.addScaledVector(p.dodgeDir, 22.5 * rawDt); p.yaw = Math.atan2(p.dodgeDir.x, p.dodgeDir.z); }
     else if (mv.lengthSq() > 0.01 && ag) { p.pos.x += mv.x * ag.def.speed * rawDt; p.pos.z += mv.y * ag.def.speed * rawDt; let dyaw = Math.atan2(mv.x, mv.y) - p.yaw; while (dyaw > Math.PI) dyaw -= Math.PI * 2; while (dyaw < -Math.PI) dyaw += Math.PI * 2; p.yaw += dyaw * Math.min(1, rawDt * 16); }
     p.pos.addScaledVector(p.vel, rawDt); p.vel.multiplyScalar(Math.pow(0.002, rawDt)); clampToArena(p.pos);
-    if (p.mesh) { p.mesh.position.copy(p.pos); p.mesh.rotation.y = p.yaw; const wp = p.mesh.userData.weaponPivot; if (wp) wp.rotation.y = p.atkAnim > 0 ? Math.sin(p.atkAnim * 28) * 1.15 : 0; const legs = p.mesh.userData.legs; if (legs && mv.lengthSq() > 0.05) { legs[0].rotation.x = Math.sin(elapsed * 16) * 0.55; legs[1].rotation.x = -Math.sin(elapsed * 16) * 0.55; } else if (legs) { legs[0].rotation.x *= 0.8; legs[1].rotation.x *= 0.8; } const drones = p.mesh.userData.drones; if (drones) { drones[0].position.y = 2.0 + Math.sin(elapsed * 4) * 0.14; drones[1].position.y = 2.0 + Math.cos(elapsed * 4) * 0.14; } }
+    if (p.mesh) { p.mesh.position.copy(p.pos); p.mesh.rotation.y = p.yaw; const wp = p.mesh.userData.weaponPivot; if (wp) wp.rotation.y = p.atkAnim > 0 ? Math.sin(p.atkAnim * 28) * 1.15 : 0; const legs = p.mesh.userData.legs; if (legs && mv.lengthSq() > 0.05) { legs[0].rotation.x = Math.sin(elapsed * 16) * 0.55; legs[1].rotation.x = -Math.sin(elapsed * 16) * 0.55; } else if (legs) { legs[0].rotation.x *= 0.8; legs[1].rotation.x *= 0.8; } const dr = p.mesh.userData.drones; if (dr) { dr[0].position.y = 2.0 + Math.sin(elapsed * 4) * 0.14; dr[1].position.y = 2.0 + Math.cos(elapsed * 4) * 0.14; } }
     agentLight.position.set(p.pos.x, 3.0, p.pos.z); state.agents.forEach((a, i) => { if (a.alive) a.energy = Math.min(100, a.energy + (i === state.activeIdx ? 3.2 : 1.8) * dt); });
     for (const e of [...state.enemies]) {
       if (e.mesh.userData.spinPart) e.mesh.userData.spinPart.rotation.z += dt * 1.8;
@@ -619,7 +657,7 @@
     updateWorldUI(rawDt); updateHUD();
   }
   function animate(ts) { requestAnimationFrame(animate); if (!lastTime) lastTime = ts; const rawDt = Math.min(0.05, (ts - lastTime) / 1000); lastTime = ts; stepSimulation(rawDt); renderer.render(scene, camera); }
-  window.addEventListener('load', () => { initAgents(); updateHUD(); requestAnimationFrame(animate); });
+  window.addEventListener('load', () => { initAgents(); setupTitleShowcase(); updateHUD(); requestAnimationFrame(animate); });
 })();
 </script>
 </body>
