@@ -3,8 +3,8 @@
 ZZZ(Zenless Zone Zero)에서 영감을 받아 제작한 100% 오리지널 3D 어반 액션 RPG 웹 게임 프로토타입입니다.
 
 - **플레이 URL (GitHub Pages)**: https://winterboy7395-bot.github.io/hollow-shift/
-- **최신 버전**: `v2.2` (저녁 정기 전투 로직 · 보스 페이즈 2 · 메모리 최적화 — 2026-12-28)
-- **Google Drive 백업 (`hollow-shift-v2.2.html`)**: https://drive.google.com/file/d/1L92cF_HCjvliN6D845WqWxUfZNTBsa6o/view?usp=drivesdk
+- **최신 버전**: `v2.3` (아침 정기 3D 네온 조명 · 휴머노이드 잔상 · 이중 충격파 — 2026-12-29)
+- **Google Drive 백업 (`hollow-shift-v2.3.html`)**: https://drive.google.com/file/d/12PsxGCk3NtgAWkf-3SpfDJpV9jsx6YwG/view?usp=drivesdk
 
 ## 주요 기능
 
@@ -28,25 +28,21 @@ ZZZ(Zenless Zone Zero)에서 영감을 받아 제작한 100% 오리지널 3D 어
 
 ## 변경 이력 (Changelog)
 
+### v2.3 — 아침 정기 업데이트: 3D 네온 조명 · 휴머노이드 잔상 · 이중 충격파 (2026-12-29)
+- ACES Filmic 노출 상향(`1.15 → 1.24`), 배경/지수 안개(`0x090c18`, 밀도 `0.0155`) 및 `HemisphereLight` 색온도 튜닝, 시안·마젠타(`0xff2a6d`)·앰버(`0xffe119`) 3포인트 후면 림 라이팅 추가
+- 루프탑 원경 스카이라인 수직 네온 스파이어 4기 추가
+- `spawnAfterimage()`를 박스형에서 v2.0+ 캐릭터 체형에 맞는 휴머노이드 실루엣(둥근 머리·토르소·양다리)으로 교체
+- `spawnShockwave()`에 백색 고휘도 내부 펄스 링 추가(이중 충격파)
+- 검증: `node --check` 통과, `check_web_app.py` 오류 0건, WebGL 렌더링 점검 콘솔 오류 0건
+
 ### v2.2 — 저녁 정기 업데이트: 전투 로직 · 보스 페이즈 2 · 메모리 최적화 (2026-12-28)
-- `HOLLOW CORE: OBELISK` HP 50% 이하 시 **보스 페이즈 2(Overdrive)** 돌입: 이동속도 `1.24배`·공격 주기 `0.76배` 가속, 6방향 방사형 투사체 패턴 추가
-- 에이전트 태그 교체 시 `2.6초` 동안 공격력 `+25%` 시너지 버프(`tagBuffTimer`) 부여, 그로기 취약(`1.5×`)과 곱연산 연계
-- 히트스톱 중 누른 `EX`(`F`/우클릭)·`궁극기`(`R`) 입력 버퍼링 확장, 극한 회피 성공 시 `0.055초` 마이크로 히트스톱 추가
-- `damageEnemy()` 내 누락되어 있던 `combo15` 임무 체크 복구, `KeyE`/`KeyQ` 교체 루프 null 가드 추가, 만료된 슬래시 아크/충격파의 `geometry.dispose()`/`material.dispose()` 정리
-- 검증: `node --check` 통과, `check_web_app.py` 오류 0건, 실제 HTML ID 중복 0건
+- `HOLLOW CORE: OBELISK` HP 50% 이하 시 **보스 페이즈 2(Overdrive)** 돌입, 태그 교체 +25% 시너지 버프, `EX`/`ULT` 입력 버퍼링 확장, 극한 회피 마이크로 히트스톱, `combo15` 임무 복구 및 WebGL `dispose()` 정리
 
 ### v2.1 — 점심 정기 업데이트: 인게임 UI/UX & 모바일 썸아크 폴리싱 (2026-12-28)
 - 스쿼드 카드 네온 액센트 바/글래스 배경/저체력 펄스, 데시벨 완충 광택 스윕(`ultSheen`), 콤보 네온 백라인/체인 어택 호버 스케일, 모바일 썸아크 및 `touch-action: manipulation` 최적화
 
 ### v2.0.1 — 긴급 핫픽스: 화면 겹침/모달 가림 & 상태 전환 수정 (2026-12-28)
-- `.modal-backdrop` `z-index`를 `30`에서 `80`(`position: fixed`)으로 상향해 로비 위 모든 모달이 정상 노출되도록 수정
-- `setBodyScreen()` / `closeAllModals()` 및 상호 배타 CSS 규칙(`on-title` / `on-lobby` / `on-combat`) 강화, `Escape` 키 및 바깥 배경 클릭 닫기 지원
+- `.modal-backdrop` `z-index`를 `30`에서 `80`(`position: fixed`)으로 상향해 로비 위 모든 모달이 정상 노출되도록 수정, `setBodyScreen()` / `closeAllModals()` 상호 배타 화면 전환 강화
 
 ### v2.0 — 휴머노이드 3D 에이전트 · 홈 로비 · 뽑기 & RPG 메타 업데이트 (2026-12-28)
 - 캔버스 애니메 얼굴·고유 헤어스타일·관절 체형 기반 3D 휴머노이드 리빌드, 8인 에이전트 로스터, 라이브 로비, 모집/편성/강화/임무 시스템 추가
-
-### v1.2 — 인터랙티브 시작 화면 오버홀
-- 3인 쇼케이스 오빗 카메라, 모드 선택, 에이전트/설정 모달, 기록 카드 추가
-
-### v1.1 — 1차 폴리싱 업데이트
-- 루프탑 프롭·잔상·이중 슬래시 아크, 스타일 랭크, 입력 버퍼링 추가
