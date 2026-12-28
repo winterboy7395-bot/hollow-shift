@@ -3,8 +3,8 @@
 ZZZ(Zenless Zone Zero)에서 영감을 받아 제작한 100% 오리지널 3D 어반 액션 RPG 웹 게임 프로토타입입니다.
 
 - **플레이 URL (GitHub Pages)**: https://winterboy7395-bot.github.io/hollow-shift/
-- **최신 버전**: `v2.1` (점심 정기 인게임 UI/UX & 모바일 썸아크 폴리싱 — 2026-12-28)
-- **Google Drive 백업 (`hollow-shift-v2.1.html`)**: https://drive.google.com/file/d/1eJJ292DzsVlqb5LTN8rOrjhSdytHExUl/view?usp=drivesdk
+- **최신 버전**: `v2.2` (저녁 정기 전투 로직 · 보스 페이즈 2 · 메모리 최적화 — 2026-12-28)
+- **Google Drive 백업 (`hollow-shift-v2.2.html`)**: https://drive.google.com/file/d/1L92cF_HCjvliN6D845WqWxUfZNTBsa6o/view?usp=drivesdk
 
 ## 주요 기능
 
@@ -12,7 +12,7 @@ ZZZ(Zenless Zone Zero)에서 영감을 받아 제작한 100% 오리지널 3D 어
   - 기본 지급: **VEX(벡스 · SR · 타격)**, **BRIG(브리그 · SR · 격파)**, **SORA(소라 · R · 지원)**
   - 모집 영입: **KAI(카이 · SSR · 타격)**, **LUNA(루나 · SSR · 지원)**, **HANA(하나 · SR · 격파)**, **REX(렉스 · SR · 방어)**, **MINA(미나 · R · 치유)**
 - **라이브 3D 홈 로비 & 모집(뽑기)**: 타이틀에서 작전 개시 후 대표 에이전트와 상호작용, 1회(160젬)/10연(1,600젬, SR+ 확정) 뽑기, 50회 SSR 천장, 3슬롯 자유 편성·강화·임무 보상 시스템
-- **핵심 전투 루프**: 3인 태그 전환(`E`/`Q`/`1-3`), 기본 콤보(`LMB`/`J`), EX 특수 스킬(`RMB`/`F`), 극한 회피 슬로우 모션(`Space`/`Shift`), 그로기(Daze) 브레이크 체인 어택, 데시벨 궁극기(`R`, 3,000 dB)
+- **핵심 전투 루프**: 3인 태그 전환(`E`/`Q`/`1-3`, 교체 시 +25% 태그 시너지 버프), 기본 콤보(`LMB`/`J`), EX 특수 스킬(`RMB`/`F`), 극한 회피 슬로우 모션(`Space`/`Shift`), 그로기(Daze) 브레이크 체인 어택, 데시벨 궁극기(`R`, 3,000 dB)
 
 ## 조작법
 
@@ -28,12 +28,15 @@ ZZZ(Zenless Zone Zero)에서 영감을 받아 제작한 100% 오리지널 3D 어
 
 ## 변경 이력 (Changelog)
 
-### v2.1 — 점심 정기 업데이트: 인게임 UI/UX & 모바일 썸아크 폴리싱 (2026-12-28)
-- 스쿼드 카드(`.agent-card`) 좌측 네온 액센트 바, 글래스 배경, 활성 글로우, HP/에너지 바 네온 광채 및 저체력(30% 미만) 펄스 경고(`lowHpPulse`) 추가
-- 웨이브 필·보스 HUD 블러/대비 강화, 보스 그로기(Daze) 바 그라데이션, 데시벨 궁극기 완충 광택 스윕(`ultSheen`) 적용
-- 콤보 카운터 네온 백라인·스타일 랭크 배지(`#style-rank`), 체인 어택 카드 글래스/호버 스케일, 웨이브 등급 카드 이중 네온 테두리 개선
-- 모바일 컨트롤 오타 속성(`active-transform`) 제거, `touch-action: manipulation` 적용, 조이스틱 가이드 링 및 우측 썸아크 간격/720px 이하 반응형 최적화
+### v2.2 — 저녁 정기 업데이트: 전투 로직 · 보스 페이즈 2 · 메모리 최적화 (2026-12-28)
+- `HOLLOW CORE: OBELISK` HP 50% 이하 시 **보스 페이즈 2(Overdrive)** 돌입: 이동속도 `1.24배`·공격 주기 `0.76배` 가속, 6방향 방사형 투사체 패턴 추가
+- 에이전트 태그 교체 시 `2.6초` 동안 공격력 `+25%` 시너지 버프(`tagBuffTimer`) 부여, 그로기 취약(`1.5×`)과 곱연산 연계
+- 히트스톱 중 누른 `EX`(`F`/우클릭)·`궁극기`(`R`) 입력 버퍼링 확장, 극한 회피 성공 시 `0.055초` 마이크로 히트스톱 추가
+- `damageEnemy()` 내 누락되어 있던 `combo15` 임무 체크 복구, `KeyE`/`KeyQ` 교체 루프 null 가드 추가, 만료된 슬래시 아크/충격파의 `geometry.dispose()`/`material.dispose()` 정리
 - 검증: `node --check` 통과, `check_web_app.py` 오류 0건, 실제 HTML ID 중복 0건
+
+### v2.1 — 점심 정기 업데이트: 인게임 UI/UX & 모바일 썸아크 폴리싱 (2026-12-28)
+- 스쿼드 카드 네온 액센트 바/글래스 배경/저체력 펄스, 데시벨 완충 광택 스윕(`ultSheen`), 콤보 네온 백라인/체인 어택 호버 스케일, 모바일 썸아크 및 `touch-action: manipulation` 최적화
 
 ### v2.0.1 — 긴급 핫픽스: 화면 겹침/모달 가림 & 상태 전환 수정 (2026-12-28)
 - `.modal-backdrop` `z-index`를 `30`에서 `80`(`position: fixed`)으로 상향해 로비 위 모든 모달이 정상 노출되도록 수정
