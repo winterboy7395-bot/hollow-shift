@@ -1,37 +1,37 @@
 {
-  "version": "2.3",
+  "version": "2.6",
   "characters": {
     "vex": {
       "path": "assets/models/characters/vex.glb",
-      "bytes": 12904
+      "bytes": 17156
     },
     "brig": {
       "path": "assets/models/characters/brig.glb",
-      "bytes": 13596
+      "bytes": 17972
     },
     "sora": {
       "path": "assets/models/characters/sora.glb",
-      "bytes": 14808
+      "bytes": 19164
     },
     "kai": {
       "path": "assets/models/characters/kai.glb",
-      "bytes": 12972
+      "bytes": 17256
     },
     "luna": {
       "path": "assets/models/characters/luna.glb",
-      "bytes": 14788
+      "bytes": 19140
     },
     "hana": {
       "path": "assets/models/characters/hana.glb",
-      "bytes": 14788
+      "bytes": 19144
     },
     "rex": {
       "path": "assets/models/characters/rex.glb",
-      "bytes": 13644
+      "bytes": 18052
     },
     "mina": {
       "path": "assets/models/characters/mina.glb",
-      "bytes": 14772
+      "bytes": 19156
     }
   },
   "enemies": {
