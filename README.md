@@ -1,48 +1,29 @@
 # Hollow Shift (할로우 시프트)
 
-ZZZ(Zenless Zone Zero)에서 영감을 받아 제작한 100% 오리지널 3D 어반 액션 RPG 웹 게임 프로토타입입니다.
+ZZZ(Zenless Zone Zero)에서 영감을 받아 제작한 100% 오리지널 3D 어반 액션 RPG 웹 게임입니다.
 
 - **플레이 URL (GitHub Pages)**: https://winterboy7395-bot.github.io/hollow-shift/
-- **최신 버전**: `v2.3` (아침 정기 3D 네온 조명 · 휴머노이드 잔상 · 이중 충격파 — 2026-12-29)
-- **Google Drive 백업 (`hollow-shift-v2.3.html`)**: https://drive.google.com/file/d/12PsxGCk3NtgAWkf-3SpfDJpV9jsx6YwG/view?usp=drivesdk
+- **최신 버전**: `v2.3` 모듈화 빌드 (CSS/JS 분리 + 14개 `.glb` 에셋 매니페스트 — 2026-12-29)
+- **Google Drive 백업**:
+  - 단일 HTML (`hollow-shift-v2.3.html`): https://drive.google.com/file/d/12PsxGCk3NtgAWkf-3SpfDJpV9jsx6YwG/view?usp=drivesdk
+  - `.glb` 에셋 번들 (`hollow-shift-v2.3-glb-assets.zip`): https://drive.google.com/file/d/1s5ZqQzK772HmUJpR0wg6P4YXGw1_H_Rn/view?usp=drivesdk
 
-## 주요 기능
+## 모듈화 파일 구조 (v2.3+)
 
-- **8인 오리지널 휴머노이드 에이전트 로스터**
-  - 기본 지급: **VEX(벡스 · SR · 타격)**, **BRIG(브리그 · SR · 격파)**, **SORA(소라 · R · 지원)**
-  - 모집 영입: **KAI(카이 · SSR · 타격)**, **LUNA(루나 · SSR · 지원)**, **HANA(하나 · SR · 격파)**, **REX(렉스 · SR · 방어)**, **MINA(미나 · R · 치유)**
-- **라이브 3D 홈 로비 & 모집(뽑기)**: 타이틀에서 작전 개시 후 대표 에이전트와 상호작용, 1회(160젬)/10연(1,600젬, SR+ 확정) 뽑기, 50회 SSR 천장, 3슬롯 자유 편성·강화·임무 보상 시스템
-- **핵심 전투 루프**: 3인 태그 전환(`E`/`Q`/`1-3`, 교체 시 +25% 태그 시너지 버프), 기본 콤보(`LMB`/`J`), EX 특수 스킬(`RMB`/`F`), 극한 회피 슬로우 모션(`Space`/`Shift`), 그로기(Daze) 브레이크 체인 어택, 데시벨 궁극기(`R`, 3,000 dB)
+- `index.html` (~19.9 KB): 메인 HTML 셸 및 Three.js r128 + `GLTFLoader` 연동
+- `styles.css` (~54.4 KB): 어반 HUD, 라이브 로비, 모집/편성/임무 모달 및 모바일 반응형 스타일
+- `data.js` (~18.9 KB): 8인 에이전트 로스터(`AGENT_DEFS`), 임무 정의, `localStorage` 저장, Web Audio 합성기(`AudioFX`)
+- `models.js` (~32.2 KB): 3D 씬/조명/루프탑 아레나, 휴머노이드 캐릭터·적 빌더 및 `GLTFLoader` 로더(`preloadGlbAssets`)
+- `game.js` (~63.4 KB): 전투 루프, 콤보/EX/궁극기/극한 회피, 그로기 체인 어택, 보스 페이즈 2 AI, VFX
+- `lobby.js` (~15.3 KB): 블루아카이브풍 라이브 로비 상호작용, 뽑기(모집), 편성·강화·임무 UI 로직
+- `assets/models/manifest.json` 및 14개 binary glTF 2.0 (`.glb`) 파일:
+  - `characters/`: `vex.glb`, `brig.glb`, `sora.glb`, `kai.glb`, `luna.glb`, `hana.glb`, `rex.glb`, `mina.glb`
+  - `enemies/`: `skirmisher.glb`, `turret.glb`, `elite.glb`, `boss.glb`
+  - `props/`: `rooftop_props.glb`
+  - `weapons/`: `weapons_pack.glb`
 
-## 조작법
+## 정기 업데이트 예약 트랙 (모듈 구조 기준)
 
-| 동작 | PC | 모바일 |
-| --- | --- | --- |
-| 이동 | `WASD` / 방향키 | 좌측 가상 조이스틱 |
-| 기본 콤보 | 좌클릭 / `J` | `ATK` 버튼 |
-| EX 특수 | 우클릭 / `F` | `EX` 버튼 |
-| 회피 / 극한 회피 | `Space` / `Shift` | `DODGE` 버튼 |
-| 에이전트 교체 | `E` / `Q` / `Tab` / `1-3` | `SWAP` 버튼 |
-| 궁극기 | `R` | `ULT` 버튼 |
-| 일시정지 / 음소거 | `P` · `Esc` / `M` | 상단 HUD 버튼 |
-
-## 변경 이력 (Changelog)
-
-### v2.3 — 아침 정기 업데이트: 3D 네온 조명 · 휴머노이드 잔상 · 이중 충격파 (2026-12-29)
-- ACES Filmic 노출 상향(`1.15 → 1.24`), 배경/지수 안개(`0x090c18`, 밀도 `0.0155`) 및 `HemisphereLight` 색온도 튜닝, 시안·마젠타(`0xff2a6d`)·앰버(`0xffe119`) 3포인트 후면 림 라이팅 추가
-- 루프탑 원경 스카이라인 수직 네온 스파이어 4기 추가
-- `spawnAfterimage()`를 박스형에서 v2.0+ 캐릭터 체형에 맞는 휴머노이드 실루엣(둥근 머리·토르소·양다리)으로 교체
-- `spawnShockwave()`에 백색 고휘도 내부 펄스 링 추가(이중 충격파)
-- 검증: `node --check` 통과, `check_web_app.py` 오류 0건, WebGL 렌더링 점검 콘솔 오류 0건
-
-### v2.2 — 저녁 정기 업데이트: 전투 로직 · 보스 페이즈 2 · 메모리 최적화 (2026-12-28)
-- `HOLLOW CORE: OBELISK` HP 50% 이하 시 **보스 페이즈 2(Overdrive)** 돌입, 태그 교체 +25% 시너지 버프, `EX`/`ULT` 입력 버퍼링 확장, 극한 회피 마이크로 히트스톱, `combo15` 임무 복구 및 WebGL `dispose()` 정리
-
-### v2.1 — 점심 정기 업데이트: 인게임 UI/UX & 모바일 썸아크 폴리싱 (2026-12-28)
-- 스쿼드 카드 네온 액센트 바/글래스 배경/저체력 펄스, 데시벨 완충 광택 스윕(`ultSheen`), 콤보 네온 백라인/체인 어택 호버 스케일, 모바일 썸아크 및 `touch-action: manipulation` 최적화
-
-### v2.0.1 — 긴급 핫픽스: 화면 겹침/모달 가림 & 상태 전환 수정 (2026-12-28)
-- `.modal-backdrop` `z-index`를 `30`에서 `80`(`position: fixed`)으로 상향해 로비 위 모든 모달이 정상 노출되도록 수정, `setBodyScreen()` / `closeAllModals()` 상호 배타 화면 전환 강화
-
-### v2.0 — 휴머노이드 3D 에이전트 · 홈 로비 · 뽑기 & RPG 메타 업데이트 (2026-12-28)
-- 캔버스 애니메 얼굴·고유 헤어스타일·관절 체형 기반 3D 휴머노이드 리빌드, 8인 에이전트 로스터, 라이브 로비, 모집/편성/강화/임무 시스템 추가
+- **아침 — 디자인 업데이트**: `models.js` 및 `assets/models/` `.glb` 파일 기준 3D 조명·분위기·**8인 휴머노이드 캐릭터 디테일(비율·얼굴·표정·헤어·의상·모션)** 개선
+- **점심 — 인게임 UI 업데이트**: `index.html`, `styles.css` 기준 어반 HUD·게이지·모바일 썸아크 개선
+- **저녁 — 로직 업데이트**: `data.js`, `game.js`, `lobby.js` 기준 전투 로직·밸런스·성능 최적화

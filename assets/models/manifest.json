@@ -1,0 +1,67 @@
+{
+  "version": "2.3",
+  "characters": {
+    "vex": {
+      "path": "assets/models/characters/vex.glb",
+      "bytes": 12904
+    },
+    "brig": {
+      "path": "assets/models/characters/brig.glb",
+      "bytes": 13596
+    },
+    "sora": {
+      "path": "assets/models/characters/sora.glb",
+      "bytes": 14808
+    },
+    "kai": {
+      "path": "assets/models/characters/kai.glb",
+      "bytes": 12972
+    },
+    "luna": {
+      "path": "assets/models/characters/luna.glb",
+      "bytes": 14788
+    },
+    "hana": {
+      "path": "assets/models/characters/hana.glb",
+      "bytes": 14788
+    },
+    "rex": {
+      "path": "assets/models/characters/rex.glb",
+      "bytes": 13644
+    },
+    "mina": {
+      "path": "assets/models/characters/mina.glb",
+      "bytes": 14772
+    }
+  },
+  "enemies": {
+    "skirmisher": {
+      "path": "assets/models/enemies/skirmisher.glb",
+      "bytes": 3088
+    },
+    "turret": {
+      "path": "assets/models/enemies/turret.glb",
+      "bytes": 3068
+    },
+    "elite": {
+      "path": "assets/models/enemies/elite.glb",
+      "bytes": 4420
+    },
+    "boss": {
+      "path": "assets/models/enemies/boss.glb",
+      "bytes": 4492
+    }
+  },
+  "props": {
+    "rooftop_props": {
+      "path": "assets/models/props/rooftop_props.glb",
+      "bytes": 6012
+    }
+  },
+  "weapons": {
+    "weapons_pack": {
+      "path": "assets/models/weapons/weapons_pack.glb",
+      "bytes": 5988
+    }
+  }
+}
