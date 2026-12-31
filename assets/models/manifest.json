@@ -1,43 +1,43 @@
 {
-  "version": "2.9",
+  "version": "2.12",
   "characters": {
     "vex": {
       "path": "assets/models/characters/vex.glb",
-      "bytes": 24264
+      "bytes": 28540
     },
     "brig": {
       "path": "assets/models/characters/brig.glb",
-      "bytes": 25360
+      "bytes": 29856
     },
     "sora": {
       "path": "assets/models/characters/sora.glb",
-      "bytes": 26640
+      "bytes": 31120
     },
     "kai": {
       "path": "assets/models/characters/kai.glb",
-      "bytes": 24448
+      "bytes": 28760
     },
     "luna": {
       "path": "assets/models/characters/luna.glb",
-      "bytes": 26604
+      "bytes": 31080
     },
     "hana": {
       "path": "assets/models/characters/hana.glb",
-      "bytes": 26620
+      "bytes": 31096
     },
     "rex": {
       "path": "assets/models/characters/rex.glb",
-      "bytes": 25528
+      "bytes": 30056
     },
     "mina": {
       "path": "assets/models/characters/mina.glb",
-      "bytes": 26708
+      "bytes": 31216
     }
   },
   "enemies": {
     "skirmisher": {
       "path": "assets/models/enemies/skirmisher.glb",
-      "bytes": 3088
+      "bytes": 4532
     },
     "turret": {
       "path": "assets/models/enemies/turret.glb",
@@ -49,7 +49,7 @@
     },
     "boss": {
       "path": "assets/models/enemies/boss.glb",
-      "bytes": 4492
+      "bytes": 5928
     }
   },
   "props": {
