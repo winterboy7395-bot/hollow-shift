@@ -1,37 +1,37 @@
 {
-  "version": "2.12",
+  "version": "2.15",
   "characters": {
     "vex": {
       "path": "assets/models/characters/vex.glb",
-      "bytes": 28540
+      "bytes": 32856
     },
     "brig": {
       "path": "assets/models/characters/brig.glb",
-      "bytes": 29856
+      "bytes": 34380
     },
     "sora": {
       "path": "assets/models/characters/sora.glb",
-      "bytes": 31120
+      "bytes": 35592
     },
     "kai": {
       "path": "assets/models/characters/kai.glb",
-      "bytes": 28760
+      "bytes": 33128
     },
     "luna": {
       "path": "assets/models/characters/luna.glb",
-      "bytes": 31080
+      "bytes": 35548
     },
     "hana": {
       "path": "assets/models/characters/hana.glb",
-      "bytes": 31096
+      "bytes": 35572
     },
     "rex": {
       "path": "assets/models/characters/rex.glb",
-      "bytes": 30056
+      "bytes": 34632
     },
     "mina": {
       "path": "assets/models/characters/mina.glb",
-      "bytes": 31216
+      "bytes": 35736
     }
   },
   "enemies": {
@@ -41,11 +41,11 @@
     },
     "turret": {
       "path": "assets/models/enemies/turret.glb",
-      "bytes": 3068
+      "bytes": 4508
     },
     "elite": {
       "path": "assets/models/enemies/elite.glb",
-      "bytes": 4420
+      "bytes": 5828
     },
     "boss": {
       "path": "assets/models/enemies/boss.glb",
