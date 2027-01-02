@@ -10,17 +10,24 @@ ZZZ 스타일 어반 네온 액션 웹 게임 **Hollow Shift** 저장소입니�
 
 ## 최신 빌드
 
-- **v2.16 (2027-01-02 점심 인게임 UI 업데이트)**: [hollow-shift-v2.16-modular.zip](https://drive.google.com/file/d/1BYBoU64coe7riQUox6oScwvdsTz1K2zF/view?usp=drivesdk) (93,067 bytes)
+- **v2.17 (2027-01-02 저녁 로직 업데이트)**: [hollow-shift-v2.17-modular.zip](https://drive.google.com/file/d/13uatUfVkBywn57D87wGOG4mMWOuoGufU/view?usp=drivesdk) (93,189 bytes)
 
 ## 변경 이력 (Changelog)
+
+### v2.17 (2027-01-02 저녁 로직 업데이트)
+- **버전 동기화**: `index.html` (`#ver-badge`, `.start-ver`) 및 `data.js` (`BUILD_VERSION`) → `v2.17`
+- **Web Audio 노이즈 버퍼 캐싱 (`data.js`)**: `AudioFX._noiseBuf`/`_getNoiseBuffer()`로 0.5초 노이즈 버퍼 재사용 및 게인 램프 적용(연속 타격 시 반복 버퍼 할당 제거)
+- **모바일 조이스틱 고착 버그 수정 (`game.js`)**: `resetTouchJoy()` 공용 헬퍼로 `touchend`, `touchcancel`, `window blur` 시 조이스틱 상태 초기화
+- **입력 버퍼 보호 & 극한 회피 반격 윈도우 개선 (`game.js`)**: `state.inputBuffer` 소비 전체에 `!state.chain.active` 가드 적용, `dodgeCounterReady` `2.0s` → `2.2s`
+- **검증**: `HTML_IDS_OK=120 DUPES=0`, `node --check` 4/4 통과
+- **다운로드**: [hollow-shift-v2.17-modular.zip](https://drive.google.com/file/d/13uatUfVkBywn57D87wGOG4mMWOuoGufU/view?usp=drivesdk)
 
 ### v2.16 (2027-01-02 점심 인게임 UI 업데이트)
 - **버전 동기화**: `index.html` (`#ver-badge`, `.start-ver`) 및 `data.js` (`BUILD_VERSION`) → `v2.16`
 - **모달·스탯 박스 어반 챔퍼드 스타일 통일**: `.modal-card` 상단 옐로우 3px 강조선, `.stat-box` 상단 시안 2px 레일, `.stat-box .val` `tabular-nums`
 - **콤보/등급 시인성 개선**: `.grade-sub` 고대비(`#e6edf8`, 자간 `0.1em`, 굵기 `700`), `.combo-sub` 어두운 텍스트 그림자
 - **모바일 컨트롤·상단 바 최적화**: `#joystick-knob::after` 시안 글로우 화이트 센터 핍, `@media (max-width: 720px)`에서 `.hud-util-row`·`.util-btn`·`#score-box`·`#score-val` 컴팩트 조정
-- **검증**: `HTML_IDS_OK=120 DUPES=0`, `CSS_BYTES=65669`, `node --check` 4/4 통과
-- **다운로드**: [hollow-shift-v2.16-modular.zip](https://drive.google.com/file/d/1BYBoU64coe7riQUox6oScwvdsTz1K2zF/view?usp=drivesdk)
+- **다운로드**: [hollow-shift-v2.16-modular.zip](https://drive.google.com/file/d/1BYBoU64coe7riQUox6oScwvdsTz1K2zF/view?usp=drivesdk) (93,067 bytes)
 
 ### v2.15 (2027-01-02 아침 디자인 업데이트)
 - 8인 에이전트 `strapL`/`strapR`, `coreBadge`, 터렛 `visorBar`, 엘리트 `reactor` 추가, `.glb` 14종 재생성 및 `manifest.json` (`2.15`) 갱신
