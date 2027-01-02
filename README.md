@@ -1,50 +1,62 @@
 # Hollow Shift (할로우 시프트)
 
-ZZZ 스타일 어반 네온 액션 웹 게임 (Three.js + Web Audio API + 모듈 분리 구조 + `.glb` 3D 에셋).
+ZZZ 스타일 어반 네온 액션 웹 게임 **Hollow Shift** 저장소입니다.
 
-- **GitHub Pages (현재 배포)**: https://winterboy7395-bot.github.io/hollow-shift/
-- **Google Drive 폴더**: https://drive.google.com/drive/folders/1_Bsamm85IUMSxLBPe7WKDCQDxBGvL6l7
-- **변경 이력 문서 (Google Docs)**: https://docs.google.com/document/d/14IG2Kn4ZWfVvUsXJHt32EenNxVyK6d5NBxp1ARiMS8o/edit?usp=drivesdk&ouid=109598061818001882934
+- **라이브 데모 (GitHub Pages, v1.2)**: https://winterboy7395-bot.github.io/hollow-shift/
+- **Google Drive 프로젝트 폴더**: https://drive.google.com/drive/folders/1_Bsamm85IUMSxLBPe7WKDCQDxBGvL6l7
+- **기획·조작 가이드 & 변경 이력 (Google Docs)**: https://docs.google.com/document/d/14IG2Kn4ZWfVvUsXJHt32EenNxVyK6d5NBxp1ARiMS8o/edit?usp=drivesdk&ouid=109598061818001882934
 
-## 최신 버전: v2.15 (2027-01-02 아침 디자인 업데이트)
-- **최신 전체 패키지 (모듈 + `.glb` 14종)**: [`hollow-shift-v2.15-modular.zip`](https://drive.google.com/file/d/1-P8jy7SK855uEBF1yIiyqZcC2FrQC4kI/view?usp=drivesdk) (`92,788` bytes)
-- **주요 변경 사항 (`models.js`, `assets/models/`, `index.html`, `data.js`)**
-  - 8인 휴머노이드 전원에게 네온 발목 스트랩(`strapL`/`strapR`) 및 가슴 코어 엠블럼(`coreBadge`) 추가.
-  - 적 유닛 발광 포인트 강화: 터렛 상단 바이저 바(`visorBar`), 엘리트 전면 코어 리액터(`reactor`).
-  - `.glb` 에셋 14종 재생성 및 `assets/models/manifest.json`(`version: "2.15"`) 동기화.
-  - 버전 표기: `BUILD_VERSION = '2.15'`, `index.html` 배지 `v2.14` → `v2.15`.
-- **검증 결과**
-  - `node --check` 구문 검사 통과 (`data.js`, `models.js`, `game.js`, `lobby.js` 4/4).
-  - `.glb` 14종 헤더·버전·바이트 길이 및 `manifest.json` 일치 검증 통과.
-  - `index.html` DOM ID `120`개, 중복 `0`개.
+> **참고**: GitHub `main` 브랜치는 현재 기존 라이브 GitHub Pages(`v1.2`)를 유지하고 있으며, 최신 분리 모듈(`index.html`, `styles.css`, `data.js`, `models.js`, `game.js`, `lobby.js`) 및 바이너리 `.glb` 에셋은 Google Drive의 최신 ZIP 아카이브에 보관되어 있습니다. 최신 빌드를 GitHub Pages에 반영하려면 아래 ZIP 파일의 압축을 풀어 저장소에 업로드해 주세요.
 
-## 이전 버전: v2.14 (2027-01-01 저녁 로직 업데이트)
-- [`hollow-shift-v2.14-modular.zip`](https://drive.google.com/file/d/1M5DZaM6MrKYIDvETSpAIA2xRyZPfngib/view?usp=drivesdk) (`89,539` bytes)
-- 체인 어택 전용 효과음(`AudioFX.chainTrigger()`) 및 에너지 `+12` 페이백, 궁극기 대기 스쿼드 에너지 `+10` 충전, 1~2웨이브 무적 시간 완화(`0.72s`).
+## 최신 빌드
 
-## 이전 버전: v2.13 (2027-01-01 점심 인게임 UI 업데이트)
-- [`hollow-shift-v2.13-modular.zip`](https://drive.google.com/file/d/1k8cf1qjL9C_RbtEsnFZWVoj0K_G8GIOL/view?usp=drivesdk) (`89,429` bytes)
-- 데스크톱 키캡 힌트, 활성 아바타 글로우 링, 보스명·등급 이중 글로우, 모바일 썸아크 컬러 헤일로 및 가로 모드(`max-height: 520px`) 최적화.
+- **v2.16 (2027-01-02 점심 인게임 UI 업데이트)**: [hollow-shift-v2.16-modular.zip](https://drive.google.com/file/d/1BYBoU64coe7riQUox6oScwvdsTz1K2zF/view?usp=drivesdk) (93,067 bytes)
 
-## 모듈 파일 및 `.glb` 구조
-```
-index.html
-styles.css
-data.js
-models.js
-game.js
-lobby.js
-assets/models/
-├── manifest.json
-├── characters/  (vex, brig, sora, kai, luna, hana, rex, mina .glb)
-├── enemies/     (skirmisher, turret, elite, boss .glb)
-├── props/       (rooftop_props.glb)
-└── weapons/     (weapons_pack.glb)
-```
+## 변경 이력 (Changelog)
 
-> **참고**: GitHub MCP 텍스트 푸시 제약으로 인해 바이너리 `.glb` 파일 및 대용량 분리 JS/CSS 번들은 위 Google Drive `hollow-shift-v2.15-modular.zip`에 보관되어 있으며, GitHub `main` 브랜치에는 `assets/models/manifest.json`과 `README.md`만 동기화됩니다. GitHub Pages를 v2.15로 반영하려면 ZIP 압축을 해제해 저장소 루트에 업로드·커밋해 주세요.
+### v2.16 (2027-01-02 점심 인게임 UI 업데이트)
+- **버전 동기화**: `index.html` (`#ver-badge`, `.start-ver`) 및 `data.js` (`BUILD_VERSION`) → `v2.16`
+- **모달·스탯 박스 어반 챔퍼드 스타일 통일**: `.modal-card` 상단 옐로우 3px 강조선, `.stat-box` 상단 시안 2px 레일, `.stat-box .val` `tabular-nums`
+- **콤보/등급 시인성 개선**: `.grade-sub` 고대비(`#e6edf8`, 자간 `0.1em`, 굵기 `700`), `.combo-sub` 어두운 텍스트 그림자
+- **모바일 컨트롤·상단 바 최적화**: `#joystick-knob::after` 시안 글로우 화이트 센터 핍, `@media (max-width: 720px)`에서 `.hud-util-row`·`.util-btn`·`#score-box`·`#score-val` 컴팩트 조정
+- **검증**: `HTML_IDS_OK=120 DUPES=0`, `CSS_BYTES=65669`, `node --check` 4/4 통과
+- **다운로드**: [hollow-shift-v2.16-modular.zip](https://drive.google.com/file/d/1BYBoU64coe7riQUox6oScwvdsTz1K2zF/view?usp=drivesdk)
 
-## 이전 버전 아카이브 (Google Drive)
-- **v2.12 (아침 디자인 업데이트)**: [`hollow-shift-v2.12-modular.zip`](https://drive.google.com/file/d/1HjO2XXk8an7uumPOat2Ijny-2n3MwAhD/view?usp=drivesdk) (`89,051` bytes)
-- **v2.11 (저녁 로직 업데이트)**: [`hollow-shift-v2.11-modular.zip`](https://drive.google.com/file/d/1cSNPj8Y3dJLGl0PqpD2uX02mHoI4YCW-/view?usp=drivesdk) (`85,930` bytes)
-- **v2.10 (점심 인게임 UI 업데이트)**: [`hollow-shift-v2.10-modular.zip`](https://drive.google.com/file/d/1XfwfbzR6tJevkf2h49wyy4WwtqfcyM8r/view?usp=drivesdk) (`85,642` bytes)
+### v2.15 (2027-01-02 아침 디자인 업데이트)
+- 8인 에이전트 `strapL`/`strapR`, `coreBadge`, 터렛 `visorBar`, 엘리트 `reactor` 추가, `.glb` 14종 재생성 및 `manifest.json` (`2.15`) 갱신
+- **다운로드**: [hollow-shift-v2.15-modular.zip](https://drive.google.com/file/d/1-P8jy7SK855uEBF1yIiyqZcC2FrQC4kI/view?usp=drivesdk) (92,788 bytes)
+
+### v2.14 (2027-01-01 저녁 로직 업데이트)
+- `AudioFX.chainTrigger()` SFX 및 `CHAIN +12 EN` 페이백, 궁극기 대기 에너지 `+10`, 웨이브 1~2 무적 시간 `0.72s` 조정
+- **다운로드**: [hollow-shift-v2.14-modular.zip](https://drive.google.com/file/d/1M5DZaM6MrKYIDvETSpAIA2xRyZPfngib/view?usp=drivesdk) (89,539 bytes)
+
+### v2.13 (2027-01-01 점심 인게임 UI 업데이트)
+- `.hint-chip b` 키캡 스타일, 활성 아바타 글로우 링, `#boss-name` 레드 네온 섀도우, `.grade-letter` 듀얼 글로우, `DODGE`/`EX`/`ULT` 컬러 할로, 모바일 가로모드 `@media (max-height: 520px)`
+- **다운로드**: [hollow-shift-v2.13-modular.zip](https://drive.google.com/file/d/1k8cf1qjL9C_RbtEsnFZWVoj0K_G8GIOL/view?usp=drivesdk) (89,429 bytes)
+
+### v2.12 (2027-01-01 아침 디자인 업데이트)
+- 8인 에이전트 `cuffL`/`cuffR`, `backPack`/`packStrip`, 스커미셔 `fin`, 보스 `subHalo` 추가, `.glb` 14종 재생성 및 `manifest.json` (`2.12`) 갱신
+- **다운로드**: [hollow-shift-v2.12-modular.zip](https://drive.google.com/file/d/1HjO2XXk8an7uumPOat2Ijny-2n3MwAhD/view?usp=drivesdk) (89,051 bytes)
+
+### v2.11 (2026-12-31 저녁 로직 업데이트)
+- 역할별 태그 시너지(`STUN` +12 EN, `SUPPORT`/`MEDIC` +10 HP + `AudioFX.healTick()`), HUD/WorldUI DOM 참조 캐싱, 엔드리스 웨이브 스케일링(`1.66 + (wave - 4) * 0.16`), `window` `blur` 시 `keys.clear()`
+- **다운로드**: [hollow-shift-v2.11-modular.zip](https://drive.google.com/file/d/1cSNPj8Y3dJLGl0PqpD2uX02mHoI4YCW-/view?usp=drivesdk) (85,930 bytes)
+
+### v2.10 (2026-12-31 점심 인게임 UI 업데이트)
+- 대기 스쿼드 카드 `scale(0.97)`, 활성 하단 하이라이트 라인, 충전 중 데시벨 시안 레일, 보스 Daze 리세스 보더, `.chain-card-key` 필 배지, 모바일 엄지 아크 베벨 + `#btn-t-atk` 할로, `prefers-reduced-motion`
+- **다운로드**: [hollow-shift-v2.10-modular.zip](https://drive.google.com/file/d/1XfwfbzR6tJevkf2h49wyy4WwtqfcyM8r/view?usp=drivesdk) (85,642 bytes)
+
+### v2.9 (2026-12-31 아침 디자인 업데이트)
+- 8인 에이전트 `kneeL`/`kneeR`, `padL`/`padR`, `choker`, 헤어 쉰, 트와일라잇 포그(`0x080b18`), 바닥 반사감 개선, `.glb` 14종 재생성 및 `manifest.json` (`2.9`) 갱신
+- **다운로드**: [hollow-shift-v2.9-modular.zip](https://drive.google.com/file/d/1joNqneODFmM0CEVnBADKukEpsrXZB0t3/view?usp=drivesdk) (85,230 bytes)
+
+### v2.8 (2026-12-30 저녁 로직 업데이트)
+- `doAttack`/`doUltimate`/`switchAgent` 내 `atkMult` 스케일링 수정, `!def.isRanged` 회피 반격 텔레포트 가드, `AudioFX.dodgeCounter()`, `_afterimageGeos` 공유 캐시, `clearEnemiesAndFx()` 정리, `_isRecruiting` 중복 탭 가드
+- **다운로드**: [hollow-shift-v2.8-modular.zip](https://drive.google.com/file/d/1VsDR4EH8pScwC0qLYoL5qMfEG3JiPjjs/view?usp=drivesdk) (80,784 bytes)
+
+### v2.7 (2026-12-30 점심 인게임 UI 업데이트)
+- `tabular-nums`, 25% 게이지 틱, 보스/웨이브 대비, `#status-banner` 리본, `#chain-overlay` 비네트, 모바일 `480px` 스케일링
+- **다운로드**: [hollow-shift-v2.7-modular.zip](https://drive.google.com/file/d/1zjTZBYmXwsCN61YXAYjVfhjsPvG9aXwT/view?usp=drivesdk) (80,580 bytes)
+
+### v2.6
+- **다운로드**: [hollow-shift-v2.6-modular.zip](https://drive.google.com/file/d/1puSVtCf-736EnUk3TFek5BR9nAcsizcJ/view?usp=drivesdk) (79,524 bytes)
